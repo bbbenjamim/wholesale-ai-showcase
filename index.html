@@ -757,6 +757,7 @@ document.documentElement.setAttribute('data-theme', resolved());
 renderPhone();
 renderGallery();
 renderRail(); renderProducts(); renderIdle();
+setTimeout(function(){ try { ['home','ops','assistant','orders','me','shortdrama','shortdrama-product','products','works','studio','ledger','customers','settings'].forEach(function(p){ ['light','dark'].forEach(function(m){ var im=new Image(); im.src=IMG[p+'-'+m]; }); }); } catch(e){} }, 1800);
 })();
 </script>
 </body>
