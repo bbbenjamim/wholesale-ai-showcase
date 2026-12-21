@@ -1,763 +1,862 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-device="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>批发生意助手 · 项目总览 × 最新 App（V11.21）</title>
-<meta name="description" content="批发生意助手：批发商户的 AI 经营工作台 + 短视频片场 STUDIO。项目简介与最新 App 离线交互演示，单文件自包含。">
+<title>批发生意助手 · 把生意，做简单。（交互式作品集 V11.21）</title>
+<meta name="description" content="给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：账算得清，视频拍得出，客户到店记得住。手机/电脑同步 · 交互式作品集。">
+<meta name="theme-color" content="#FF6A3D">
 <style>
-/* ============ tokens ============ */
-:root{--bg:#FFFFFF;--bg2:#F7F7F9;--panel:#FFFFFF;--ink:#111214;--ink2:#3F444D;--muted:#7A808A;--dim:#9AA0AA;--line:rgba(17,18,20,.08);--line2:rgba(17,18,20,.14);--brand:#FF6A3D;--brand2:#FF5A2C;--brand-soft:rgba(255,106,61,.10);--shadow:0 16px 40px -28px rgba(17,18,20,.32);--shadow2:0 26px 60px -36px rgba(17,18,20,.38);--hero:#14161A;--on-hero:#FFFFFF;--on-hero-mut:rgba(255,255,255,.64);--ok:#1F9D55;--ok-bg:#E7F8EE;--warn:#B3781E;--warn-bg:#FFF7E8;--radius:22px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif}
-html[data-theme="dark"]{--bg:#0A0B0D;--bg2:#111317;--panel:#14161A;--ink:#F5F6F8;--ink2:#C3C8D1;--muted:#8D93A0;--dim:#6F7682;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--brand:#FF6A3D;--brand2:#FF7A45;--brand-soft:rgba(255,106,61,.14);--shadow:0 16px 40px -26px rgba(0,0,0,.7);--shadow2:0 26px 60px -34px rgba(0,0,0,.85);--hero:#14161A;--on-hero:#FFFFFF;--on-hero-mut:rgba(255,255,255,.64);--ok:#5FE3A1;--ok-bg:rgba(52,199,123,.14);--warn:#FFD166;--warn-bg:rgba(255,209,102,.10)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;background-image:radial-gradient(110% 42% at 92% -4%,rgba(255,106,61,.10),transparent 62%),radial-gradient(60% 26% at -6% 2%,rgba(255,185,92,.08),transparent 65%);background-repeat:no-repeat;transition:background-color .25s,color .25s}
-::selection{background:rgba(255,106,61,.24)}
+:root{--bg:#FAF7F2;--bg2:#F3EEE6;--panel:#FFFFFF;--panel2:#FFFDF9;--ink:#16130F;--ink2:#4A4238;--muted:#857B6E;--line:rgba(22,19,15,.09);--line2:rgba(22,19,15,.16);--brand:#FF6A3D;--brand2:#F25422;--brand-soft:rgba(255,106,61,.11);--green:#1F7A5A;--green-soft:rgba(31,122,90,.10);--blue:#2F7CFF;--blue-soft:rgba(47,124,255,.10);--shadow:0 22px 60px -34px rgba(40,26,12,.38);--shadow-sm:0 10px 30px -22px rgba(40,26,12,.32);--r:22px;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+html[data-theme="dark"]{--bg:#0B0C0F;--bg2:#111318;--panel:#17191F;--panel2:#1C1F26;--ink:#F6F3EE;--ink2:#C9C4BC;--muted:#969AA4;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);--brand:#FF7A45;--brand2:#FF5A2C;--brand-soft:rgba(255,122,69,.14);--green:#67D4AA;--green-soft:rgba(103,212,170,.12);--blue:#7FB0FF;--blue-soft:rgba(127,176,255,.12);--shadow:0 24px 70px -36px rgba(0,0,0,.85);--shadow-sm:0 10px 30px -22px rgba(0,0,0,.8)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-h1,h2,h3,h4,p{margin:0}
-img{max-width:100%;display:block}
-.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
-section{scroll-margin-top:78px}
-/* ============ topbar ============ */
-.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.topbar-in{width:min(1180px,calc(100% - 40px));margin:0 auto;height:62px;display:flex;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FF7A45,#FF5A2C);color:#fff;display:grid;place-items:center;font-weight:850;font-size:15px;box-shadow:0 8px 16px -8px rgba(255,106,61,.6),inset 0 1px 0 rgba(255,255,255,.28)}
-.brand-txt{display:flex;flex-direction:column;line-height:1.2}
-.brand-txt b{font-size:14px;font-weight:800;letter-spacing:-.01em}
-.brand-txt small{font-size:9.5px;color:var(--muted);letter-spacing:.05em;margin-top:1px}
-.nav{display:flex;align-items:center;gap:2px;margin-left:8px;flex:1;min-width:0}
-.nav a{font-size:12px;font-weight:600;color:var(--muted);padding:7px 9px;border-radius:999px;white-space:nowrap;transition:.15s}
-.nav a:hover{color:var(--ink);background:var(--bg2)}
-.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
-.themepick{display:inline-flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:1px}
-.themepick button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;border-radius:999px;padding:5px 9px;cursor:pointer;line-height:1.4;transition:.15s;white-space:nowrap}
-.themepick button.on{background:var(--ink);color:var(--bg);box-shadow:0 3px 8px -4px rgba(0,0,0,.35)}
-.live{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--brand);border:1px solid rgba(255,106,61,.28);background:var(--brand-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
-.live:hover{background:rgba(255,106,61,.18)}
-@media(max-width:1160px){.nav{display:none}.topbar-in{gap:10px}}
-@media(max-width:520px){.wrap,.topbar-in{width:calc(100% - 28px)}.brand-txt small{display:none}.brand-txt b{font-size:13px}.mark{width:30px;height:30px;font-size:13px;border-radius:9px}.themepick button{padding:5px 7px;font-size:10.5px}.live{padding:6px 8px;font-size:10.5px}.topbar-in{height:56px}.top-actions{gap:5px}}
-/* ============ hero ============ */
-.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:36px;align-items:center;padding:58px 0 46px}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:750;letter-spacing:.12em;color:#D9542C;background:var(--brand-soft);border:1px solid rgba(255,106,61,.22);padding:6px 11px;border-radius:999px;text-transform:uppercase}
-html[data-theme="dark"] .eyebrow{color:#FFB08C}
-.hero h1{font-size:clamp(31px,4.25vw,55px);line-height:1.1;letter-spacing:-.045em;font-weight:850;margin:18px 0 16px}
-.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(135deg,#FF7A45,#FF5A2C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;white-space:nowrap}
-.lead{font-size:15px;line-height:1.85;color:var(--ink2);max-width:560px}
-.lead b{color:var(--ink);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}
-.chips span{font-size:11px;font-weight:600;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
-.hero-btns{display:flex;flex-wrap:wrap;gap:9px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 19px;border-radius:999px;font-size:13.5px;font-weight:750;cursor:pointer;border:1px solid transparent;transition:transform .15s,opacity .15s,background .15s;white-space:nowrap;font-family:inherit}
-.btn:active{transform:scale(.97)}
-.btn.orange{background:linear-gradient(135deg,#FF7A45,#FF5A2C);color:#fff;box-shadow:0 12px 24px -14px rgba(255,106,61,.7)}
-.btn.orange:hover{box-shadow:0 14px 28px -12px rgba(255,106,61,.75)}
-.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--ink)}
-.btn.mini{height:34px;padding:0 13px;font-size:12px}
-.btn[disabled]{opacity:.5;cursor:default}
-.metrics{display:flex;flex-wrap:wrap;gap:26px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);max-width:560px}
-.metrics div b{display:block;font-size:23px;font-weight:850;letter-spacing:-.03em;line-height:1.15}
-.metrics div small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
-.hero-visual{position:relative;min-height:470px;display:flex;align-items:center;justify-content:center}
-.hero-phone{width:min(250px,64vw);border-radius:38px;overflow:hidden;border:7px solid #17191D;box-shadow:0 34px 70px -28px rgba(17,18,20,.55),0 0 0 1px rgba(255,255,255,.08) inset;position:relative;z-index:2;transform:rotate(-2.2deg);background:#0A0B0D}
-.hero-phone img{width:100%;height:auto}
-.hero-mini{position:absolute;right:2%;bottom:8px;width:128px;border-radius:24px;overflow:hidden;border:5px solid #17191D;box-shadow:0 22px 40px -18px rgba(17,18,20,.55);z-index:3;transform:rotate(4deg);background:#0A0B0D}
-.hero-mini img{width:100%;height:auto}
-.float-card{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-.float-card b{display:block;font-size:12px;font-weight:800;line-height:1.3}
-.float-card small{display:block;font-size:9.5px;color:var(--muted);line-height:1.35}
-.float-card.f1{left:-2%;top:13%}
-.float-card.f2{right:-1%;top:31%;animation:floaty 5.5s ease-in-out infinite}
-.dot{width:8px;height:8px;border-radius:50%;background:#34C77B;box-shadow:0 0 0 4px rgba(52,199,123,.16);flex:0 0 auto}
-.badge-o{font-size:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,#FF7A45,#FF5A2C);padding:4px 7px;border-radius:8px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1140px,calc(100vw - 40px));margin:0 auto}
+/* background glow */
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.bg-deco:before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-260px;top:-300px;background:radial-gradient(circle,rgba(255,106,61,.20),transparent 66%);filter:blur(8px)}
+.bg-deco:after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;left:-280px;top:620px;background:radial-gradient(circle,rgba(31,122,90,.13),transparent 68%)}
+html[data-theme="dark"] .bg-deco:before{background:radial-gradient(circle,rgba(255,122,69,.15),transparent 66%)}
+html[data-theme="dark"] .bg-deco:after{background:radial-gradient(circle,rgba(103,212,170,.08),transparent 68%)}
+/* nav */
+.nav{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+.nav.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent)}
+.nav-in{width:min(1200px,calc(100vw - 32px));margin:0 auto;height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#FF8A5E,#FF5A2C);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 18px -8px rgba(255,90,44,.6)}
+.brand b{display:block;font-size:15px;font-weight:850;letter-spacing:-.01em;line-height:1.2}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-links a{padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;transition:background .16s,color .16s}
+.nav-links a:hover{background:var(--bg2);color:var(--ink)}
+.nav-links a.active{color:var(--brand);background:var(--brand-soft)}
+.nav-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.icon-btn:active{transform:scale(.93)}
+.menu-btn{display:none}
+.mobile-menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px 16px 14px;flex-direction:column;gap:2px}
+.mobile-menu.show{display:flex}
+.mobile-menu a{padding:11px 10px;border-radius:12px;font-size:14.5px;font-weight:650;color:var(--ink2);display:flex;justify-content:space-between;align-items:center}
+.mobile-menu a:active{background:var(--bg2)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 20px;border-radius:14px;border:1px solid transparent;font-size:14px;font-weight:750;cursor:pointer;white-space:nowrap;transition:transform .16s cubic-bezier(.22,.8,.28,1),box-shadow .18s,background .18s,border-color .18s;font-family:inherit}
+.btn:active{transform:scale(.965)}
+.btn-primary{background:linear-gradient(135deg,#FF7A45,#FF5A2C);color:#fff;box-shadow:0 14px 28px -14px rgba(255,90,44,.65)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:var(--panel);border-color:var(--line2);color:var(--ink)}
+.btn-soft{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.btn-sm{height:36px;padding:0 13px;font-size:12.5px;border-radius:11px}
+.btn-lg{height:52px;padding:0 24px;font-size:15px;border-radius:16px}
+.btn svg{flex:0 0 auto}
+/* shared section */
+section{position:relative;padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:30px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:6px 11px;margin-bottom:13px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+h2.sec-title{font-size:clamp(27px,4.2vw,42px);line-height:1.18;letter-spacing:-.045em;font-weight:900;margin:0 0 12px}
+.sec-desc{font-size:clamp(14px,1.55vw,16px);color:var(--ink2);line-height:1.8;margin:0}
+.muted{color:var(--muted)}
+/* reveal */
+.reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.8,.28,1)}
+.reveal.in{opacity:1;transform:translate3d(0,0,0)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* hero */
+.hero{padding:44px 0 34px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6.2vw,68px);line-height:1.03;letter-spacing:-.055em;font-weight:900;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+.hero h1 small{display:block;font-size:clamp(15px,2vw,22px);font-weight:750;letter-spacing:-.025em;color:var(--ink2);margin-top:12px;line-height:1.45}
+.hero-lead{font-size:clamp(14.5px,1.6vw,17px);color:var(--ink2);line-height:1.85;max-width:560px;margin:0 0 22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);font-weight:600}
+.hero-trust span{display:inline-flex;align-items:center;gap:5px}
+.hero-trust i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+.hero-live{margin-top:20px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:7px 9px 7px 12px;box-shadow:var(--shadow-sm)}
+.hero-live code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--ink2);word-break:break-all}
+.mini-copy{border:0;background:var(--bg2);color:var(--ink2);font-size:11px;font-weight:700;border-radius:8px;padding:5px 9px;cursor:pointer;font-family:inherit}
+.mini-copy:active{background:var(--brand-soft);color:var(--brand)}
+.hero-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+.hero-stage:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,var(--brand-soft),transparent 68%);filter:blur(4px)}
+.hero-phone{position:relative;z-index:2;width:272px;border-radius:40px;padding:9px;background:linear-gradient(160deg,#2A2C31,#111216);box-shadow:0 40px 80px -36px rgba(20,14,8,.65),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-2.2deg)}
+.hero-phone:before{content:"";position:absolute;left:50%;top:15px;transform:translateX(-50%);width:72px;height:18px;border-radius:999px;background:#0B0C0E;z-index:3}
+.hero-phone img{width:100%;border-radius:32px;display:block}
+.float-card{position:absolute;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:9px 12px;box-shadow:var(--shadow);font-size:11.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;line-height:1.35;animation:floaty 5.5s ease-in-out infinite}
+.float-card b{display:block;font-size:11.5px}
+.float-card small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:1px}
+.float-card .fc-ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;font-size:12px}
+.fc1{left:-8px;top:76px;animation-delay:.3s}
+.fc1 .fc-ico{background:var(--brand-soft);color:var(--brand)}
+.fc2{right:-16px;top:190px;animation-delay:1.1s}
+.fc2 .fc-ico{background:var(--blue-soft);color:var(--blue)}
+.fc3{left:-24px;bottom:92px;animation-delay:1.9s}
+.fc3 .fc-ico{background:var(--green-soft);color:var(--green)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@media(max-width:940px){.hero{grid-template-columns:1fr;gap:24px;padding:38px 0 30px}.hero-visual{min-height:0;padding:8px 0 26px}.hero-phone{width:224px}.hero-mini{width:110px;right:calc(50% - 172px);bottom:0}.float-card.f1{left:calc(50% - 172px);top:7%}.float-card.f2{right:calc(50% - 180px);top:36%}.lead{max-width:none}}
-@media(max-width:520px){.hero{padding-top:30px}.float-card{padding:7px 9px;border-radius:13px}.float-card b{font-size:11px}.float-card small{font-size:8.5px}.hero-mini{width:92px;right:calc(50% - 148px)}.float-card.f1{left:calc(50% - 148px)}.float-card.f2{right:calc(50% - 156px)}.metrics{gap:16px 22px}.metrics div b{font-size:20px}}
-/* ============ sections ============ */
-.section{padding:54px 0 8px}
-.sec-head{max-width:780px;margin-bottom:24px}
-.kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase;margin-bottom:9px}
-.sec-head h2{font-size:clamp(27px,3.4vw,38px);line-height:1.16;letter-spacing:-.035em;font-weight:850}
-.sec-head p{font-size:14px;line-height:1.85;color:var(--muted);margin-top:11px;max-width:720px}
-.sec-head p b{color:var(--ink);font-weight:650}
-/* pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pillar{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
-.pillar:hover{transform:translateY(-3px);border-color:rgba(255,106,61,.35)}
-.pillar .num{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.08em}
-.pillar h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:8px 0 8px}
-.pillar p{font-size:13px;line-height:1.82;color:var(--ink2)}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-.tags span{font-size:10.5px;font-weight:600;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
-.flow{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 16px 15px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
-.flow .fl-label{font-size:10.5px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-right:4px;width:100%;margin-bottom:2px}
-.flow .step{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
-.flow .step i{font-style:normal;font-size:9px;font-weight:800;color:var(--brand);width:15px;height:15px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center}
-.flow .arr{color:var(--dim);font-size:11px;padding:0 1px}
-@media(max-width:860px){.pillars{grid-template-columns:1fr}.section{padding-top:40px}}
-/* ============ phone showcase ============ */
-.showcase{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:start;background:linear-gradient(160deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:30px;padding:26px 28px;box-shadow:var(--shadow)}
-.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:11px}
-.phone{position:relative;width:328px;max-width:80vw;aspect-ratio:390/844;border-radius:46px;border:9px solid #14161A;background:#0A0B0D;overflow:hidden;box-shadow:0 30px 60px -26px rgba(17,18,20,.55),0 0 0 1px rgba(255,255,255,.06) inset;flex:0 0 auto}
-.phone>img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;user-select:none;-webkit-user-drag:none}
-.hot{position:absolute;background:transparent;border:0;cursor:pointer;padding:0;border-radius:12px;transition:background .15s,box-shadow .15s;z-index:3}
-.hot:hover{background:rgba(255,106,61,.1);box-shadow:0 0 0 1.5px rgba(255,106,61,.6) inset}
-.hot:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.hot-nav{position:absolute;left:0;right:0;bottom:0;height:8.4%;display:grid;grid-template-columns:repeat(5,1fr);z-index:4;border-radius:0 0 36px 36px}
-.hot-nav button{background:transparent;border:0;cursor:pointer;border-radius:12px;transition:background .15s,box-shadow .15s}
-.hot-nav button:hover{background:rgba(255,106,61,.1);box-shadow:0 0 0 1.5px rgba(255,106,61,.55) inset}
-.hot-me{position:absolute;left:11%;right:11%;top:26.1%;height:5.4%;display:none;grid-template-columns:repeat(3,1fr);z-index:5;border-radius:14px;overflow:hidden}
-.hot-me button{background:transparent;border:0;cursor:pointer;border-radius:12px;transition:background .15s,box-shadow .15s}
-.hot-me button:hover{background:rgba(255,106,61,.12);box-shadow:0 0 0 1.5px rgba(255,106,61,.55) inset}
-.hot-sd{position:absolute;left:5%;right:5%;top:21.6%;height:6.4%;display:none;grid-template-columns:1fr 1fr;z-index:5;border-radius:16px;overflow:hidden}
-.hot-sd button{background:transparent;border:0;cursor:pointer;border-radius:14px;transition:background .15s,box-shadow .15s}
-.hot-sd button:hover{background:rgba(255,106,61,.1);box-shadow:0 0 0 1.5px rgba(255,106,61,.55) inset}
-.phone-cap{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
-.phone-cap b{color:var(--ink)}
-.controls{display:flex;flex-direction:column;gap:15px;min-width:0}
-.ctl-block label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
-.pagechips{display:flex;flex-wrap:wrap;gap:6px}
-.pagechips button{border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-size:12px;font-weight:650;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.15s;font-family:inherit}
-.pagechips button:hover{border-color:var(--line2);color:var(--ink)}
-.pagechips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:750}
-.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px;max-width:100%}
-.seg button{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:650;padding:7px 12px;border-radius:11px;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}
-.seg button.on{background:var(--ink);color:var(--bg);font-weight:750;box-shadow:0 3px 10px -5px rgba(0,0,0,.35)}
-.tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.8;color:var(--ink2);min-height:74px}
-.tip b{color:var(--ink)}
-.try-list{margin:0;padding:0 0 0 17px;font-size:12px;line-height:1.95;color:var(--muted)}
-.try-list b{color:var(--ink2);font-weight:700}
-@media(max-width:820px){.showcase{grid-template-columns:1fr;gap:22px;padding:20px 16px;border-radius:24px}.phone{width:min(328px,78vw)}.controls{max-width:none}}
-/* ============ studio demo ============ */
-.studio-shell{display:grid;grid-template-columns:1fr 1.06fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:22px;box-shadow:var(--shadow2)}
-.s-left{min-width:0;display:flex;flex-direction:column;gap:10px}
-.s-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
-.s-store{font-size:11px;color:var(--muted);font-weight:600}
-.s-label{font-size:12px;font-weight:800;color:var(--ink);margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.s-label small{font-size:10.5px;font-weight:500;color:var(--muted)}
-.rail{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.tpl{position:relative;flex:0 0 116px;height:150px;border-radius:16px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#0A0B0D;text-align:left;box-shadow:0 10px 22px -16px rgba(17,18,20,.5);transition:.18s;font-family:inherit}
-.tpl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.tpl::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,11,.9) 0%,rgba(8,9,11,.25) 46%,rgba(8,9,11,.05) 70%)}
-.tpl .tbadge{position:absolute;left:8px;top:8px;z-index:2;font-size:9px;font-weight:750;background:rgba(255,106,61,.94);color:#fff;padding:3px 7px;border-radius:999px;line-height:1.3}
-.tpl .tt{position:absolute;left:9px;right:8px;bottom:9px;z-index:2;color:#fff}
-.tpl .tt b{display:block;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
-.tpl .tt small{display:none}
-.tpl.on{border-color:#FF6A3D;box-shadow:0 0 0 3px rgba(255,106,61,.2),0 14px 26px -16px rgba(255,106,61,.5)}
-.tpl.on .tbadge{background:#fff;color:#D9542C}
-.chips.select{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-.chips.select button{border:1px solid var(--line);background:var(--bg2);color:var(--ink2);font-size:11.5px;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.15s;font-family:inherit}
-.chips.select button:hover{border-color:var(--line2)}
-.chips.select button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.s-note{font-size:10.5px;line-height:1.7;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
-.s-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
-.s-small{font-size:11px;color:var(--muted)}
-.stage{background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:420px;padding:16px;display:flex;flex-direction:column;min-width:0}
-.stage-idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:30px 16px;color:var(--muted)}
-.stage-idle .big{width:54px;height:54px;border-radius:17px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:2px}
-.stage-idle b{font-size:15px;font-weight:800;color:var(--ink)}
-.stage-idle p{font-size:12px;line-height:1.8;max-width:310px}
-.stage-idle .idle-steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.stage-idle .idle-steps span{font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
-.byline{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
-.byline .bd{display:inline-flex;align-items:center;gap:4px;background:var(--brand-soft);color:#D9542C;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:750}
-html[data-theme="dark"] .byline .bd{color:#FFB08C}
-.script-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow);animation:pop .25s ease}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.script-card h3{font-size:19px;font-weight:850;letter-spacing:-.025em;line-height:1.32;margin-bottom:5px}
-.script-card .logline{font-size:12px;line-height:1.75;color:var(--muted);margin-bottom:10px}
-.dlg{display:flex;flex-direction:column;gap:5px;margin:2px 0 10px}
-.dlg p{font-size:13px;line-height:1.8;color:var(--ink2)}
-.dlg p b{color:#D9542C;font-weight:750;font-size:12.5px}
-html[data-theme="dark"] .dlg p b{color:#FFA07A}
-.endline{display:flex;gap:8px;align-items:flex-start;border-top:1px dashed var(--line2);padding-top:9px;margin-top:2px;font-size:12px;line-height:1.75;color:var(--ink2)}
-.endline span{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#D9542C;background:var(--brand-soft);padding:2px 7px;border-radius:999px;margin-top:2px}
-html[data-theme="dark"] .endline span{color:#FFB08C}
-.beats{margin-top:9px;font-size:11px;color:var(--muted);display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.beats i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
-.script-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.script-actions .btn{height:40px;font-size:12.5px;padding:0 15px}
-.script-actions .btn.orange{flex:1;min-width:150px}
-.done-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);animation:pop .25s ease}
-.done-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
-.done-top b{font-size:14px;font-weight:800;letter-spacing:-.01em}
-.pill-ok{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:750;color:#177A42;background:#E7F8EE;border:1px solid rgba(23,122,66,.14);border-radius:999px;padding:3px 8px}
-html[data-theme="dark"] .pill-ok{color:#5FE3A1;background:rgba(52,199,123,.14);border-color:rgba(52,199,123,.22)}
-.demo-video{width:100%;max-height:470px;border-radius:14px;background:#000;display:block;border:1px solid var(--line);object-fit:contain}
-.prod-frames{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.prod-frames figure{margin:0;border-radius:11px;overflow:hidden;background:#0A0B0D;position:relative;aspect-ratio:9/16}
-.prod-frames img{width:100%;height:100%;object-fit:cover}
-.prod-frames figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:9px;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);text-align:center}
-.done-meta{font-size:10.5px;color:var(--muted);line-height:1.7;margin:8px 1px 10px}
-.pub{border-top:1px dashed var(--line2);padding-top:10px}
-.pub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.pub-head b{font-size:12px;font-weight:800}
-.copybtn{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--brand-soft);color:#D9542C;font-size:10.5px;font-weight:700;border-radius:999px;padding:5px 10px;cursor:pointer;font-family:inherit;transition:.15s}
-html[data-theme="dark"] .copybtn{color:#FFB08C}
-.copybtn:hover{background:rgba(255,106,61,.2)}
-.pub pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.8;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;user-select:text}
-.pub-quick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
-.pub details{border-top:1px dashed var(--line2);padding-top:7px;margin-top:2px}
-.pub details summary{cursor:pointer;list-style:none;font-size:11px;font-weight:700;color:#D9542C;padding:3px 0;display:flex;align-items:center;gap:4px}
-html[data-theme="dark"] .pub details summary{color:#FFB08C}
-.pub details summary::-webkit-details-marker{display:none}
-.pub details summary::after{content:'+';margin-left:auto;font-size:14px;font-weight:400;opacity:.75}
-.pub details[open] summary::after{content:'−'}
-.pub-more{display:flex;flex-direction:column;gap:8px;padding-top:6px;font-size:11.5px;line-height:1.75;color:var(--ink2)}
-.pub-more b{color:var(--ink);font-weight:750;font-size:11.5px;display:block;margin-bottom:2px}
-.pub-more pre{font-size:11px;padding:8px 9px}
-.pub-more ol{margin:0;padding-left:17px;font-size:11px;line-height:1.8;color:var(--ink2)}
-.done-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px}
-.done-actions .btn{height:36px;font-size:11.5px;padding:0 13px}
-.done-actions span{font-size:10.5px;color:var(--muted)}
-.demo-foot-note{font-size:11px;line-height:1.8;color:var(--muted);margin-top:11px;padding:0 4px}
-@media(max-width:900px){.studio-shell{grid-template-columns:1fr;padding:16px;border-radius:24px}.stage{min-height:340px;padding:12px;border-radius:18px}.script-card p{font-size:12.5px}}
-/* ============ gallery ============ */
-.gal-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.gal-hint{font-size:11px;color:var(--muted)}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in;transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:var(--shadow);text-align:left;padding:0;font-family:inherit;display:block;width:100%}
-.shot:hover{transform:translateY(-3px);border-color:rgba(255,106,61,.35);box-shadow:var(--shadow2)}
-.shot img{width:100%;height:auto;display:block;aspect-ratio:390/844;object-fit:cover;object-position:top}
-.shot .cap{padding:9px 11px 11px}
-.shot .cap b{display:block;font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.4}
-.shot .cap small{display:block;font-size:10px;color:var(--muted);line-height:1.55;margin-top:2px}
-@media(max-width:980px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shot{border-radius:13px}.shot .cap{padding:7px 8px 9px}.shot .cap b{font-size:11.5px}.shot .cap small{display:none}}
-/* lightbox */
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,9,11,.82);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
-.lightbox.open{display:flex}
-.lb-img{max-height:86vh;max-width:min(430px,92vw);width:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
-.lb-cap{color:#fff;font-size:12px;font-weight:600;text-align:center;opacity:.9}
-.lb-close{position:absolute;top:18px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center;line-height:1}
-.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
-.lb-btn.prev{left:16px}.lb-btn.next{right:16px}
-@media(max-width:600px){.lb-btn{display:none}}
-/* ============ before / after ============ */
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ba-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
-.ba-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.ba-title b{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.ba-title span{font-size:11px;color:var(--muted);line-height:1.6}
-.ba-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ba-imgs figure{margin:0}
-.ba-imgs img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
-.ba-imgs figure:first-child img{opacity:.82;filter:saturate(.8)}
-.ba-imgs figure:last-child img{border-color:rgba(255,106,61,.4);box-shadow:0 12px 26px -20px rgba(255,106,61,.55)}
-.ba-imgs figcaption{font-size:10px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px}
-.ba-imgs figure:last-child figcaption{color:#D9542C;font-weight:700}
-html[data-theme="dark"] .ba-imgs figure:last-child figcaption{color:#FFB08C}
-@media(max-width:820px){.ba-grid{grid-template-columns:1fr}}
-@media(max-width:420px){.ba-card{padding:11px}.ba-imgs{gap:6px}}
-/* ============ features ============ */
-.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.feat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px 17px 15px;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
-.feat:hover{transform:translateY(-3px);border-color:rgba(255,106,61,.32)}
-.feat .fi{width:36px;height:36px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:10px}
-.feat .fi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.feat h3{font-size:15.5px;font-weight:800;letter-spacing:-.015em;margin-bottom:5px}
-.feat p{font-size:12.5px;line-height:1.82;color:var(--ink2)}
-.feat .fm{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
-.feat .fm span{font-size:10px;font-weight:600;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 7px}
-@media(max-width:960px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
-/* ============ tech ============ */
-.tech-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}
-.tech-diagram{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.td-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:11px 13px;flex:1;min-width:0}
-.td-box b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
-.td-box span{display:block;font-size:11px;line-height:1.7;color:var(--muted)}
-.td-box.hl{background:linear-gradient(135deg,#191B20,#0C0E11);border-color:rgba(255,255,255,.08);color:#fff}
-.td-box.hl b{color:#fff}.td-box.hl span{color:rgba(255,255,255,.62)}
-.td-row{display:flex;gap:6px}
-.td-arrow{text-align:center;font-size:10px;font-weight:700;color:var(--dim);line-height:1.2;letter-spacing:.04em}
-.tech-side{display:flex;flex-direction:column;gap:11px;min-width:0}
-.tcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:var(--shadow)}
-.tcard h3{font-size:13.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.tcard h3 i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:inline-block}
-.tcard p{font-size:12px;line-height:1.8;color:var(--ink2)}
-.tcard p b{color:var(--ink);font-weight:700}
-@media(max-width:860px){.tech-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.td-row{flex-direction:column}}
-/* ============ status / data ============ */
-.stat-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 12px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:22px;font-weight:850;letter-spacing:-.03em;line-height:1.15}
-.stat b em{font-style:normal;color:var(--brand);font-size:13px;font-weight:800;margin-left:2px}
-.stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5}
-.status-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}
-.data-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:6px 16px 12px;box-shadow:var(--shadow)}
-.data-card h3{font-size:14px;font-weight:800;margin:12px 0 4px}
-.dt{width:100%;border-collapse:collapse}
-.dt td{padding:9px 2px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;vertical-align:top}
-.dt tr:first-child td{border-top:0}
-.dt td:first-child{width:96px;color:var(--muted);font-weight:600;white-space:nowrap}
-.dt td:last-child{color:var(--ink2)}
-.dt td:last-child b{color:var(--ink);font-weight:750}
-.road{display:flex;flex-direction:column;gap:0}
-.road-item{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
-.road-item:first-child{border-top:0}
-.road-item .rd{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;margin-top:1px}
-.road-item.done .rd{background:var(--ok-bg);color:var(--ok)}
-.road-item.next .rd{background:var(--brand);color:#fff}
-.road-item.later .rd{background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
-.road-item b{display:block;font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.5}
-.road-item span{display:block;font-size:11.5px;line-height:1.75;color:var(--muted);margin-top:1px}
-.note-box{background:var(--warn-bg);border:1px solid rgba(179,120,30,.22);border-radius:16px;padding:12px 14px;font-size:11.5px;line-height:1.8;color:var(--warn);margin-top:11px}
-.note-box b{font-weight:750}
-@media(max-width:960px){.stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.status-grid{grid-template-columns:1fr}}
-@media(max-width:480px){.stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* ============ qr ============ */
-.qr-card{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;background:linear-gradient(150deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:30px;padding:28px 30px;box-shadow:var(--shadow)}
-.qr-copy h2{font-size:clamp(26px,3.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:850;margin-bottom:10px}
-.qr-copy > p{font-size:13px;line-height:1.85;color:var(--muted);margin-bottom:14px}
-.qr-info{display:flex;flex-direction:column;gap:10px}
-.qr-info>div{font-size:12px;line-height:1.75;color:var(--ink2)}
-.qr-info label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
-.qr-info a{color:#D9542C;font-weight:650;word-break:break-all}
-html[data-theme="dark"] .qr-info a{color:#FFB08C}
-.qr-info code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:2px 6px;color:var(--ink)}
-.qr-box{background:#fff;border-radius:24px;padding:18px 18px 15px;text-align:center;box-shadow:0 20px 46px -26px rgba(17,18,20,.4);justify-self:center;width:min(250px,100%)}
-.qr-box img{width:100%;height:auto;border-radius:8px}
-.qr-box b{display:block;font-size:13px;font-weight:800;color:#111214;margin-top:9px}
-.qr-box span{display:block;font-size:10px;color:#7A808A;margin-top:2px}
-@media(max-width:820px){.qr-card{grid-template-columns:1fr;padding:22px 18px;border-radius:24px;gap:18px}.qr-box{width:min(220px,74vw);order:-1}}
+@media (prefers-reduced-motion:reduce){.float-card{animation:none}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.hstat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
+.hstat b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+.hstat span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.22,.8,.28,1),box-shadow .22s}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 9px;align-self:flex-start;margin-bottom:14px}
+.why-card h3{font-size:19px;font-weight:850;letter-spacing:-.02em;line-height:1.35;margin:0 0 7px}
+.why-card p{font-size:13.5px;color:var(--ink2);line-height:1.78;margin:0 0 14px}
+.why-card .pain{font-size:12px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:11px;margin-top:auto;display:flex;gap:6px;align-items:flex-start;line-height:1.6}
+.why-card .pain b{color:var(--ink2);font-weight:700;white-space:nowrap}
+.why-card .num{width:36px;height:36px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-weight:900;font-size:15px;color:var(--ink);margin-bottom:13px}
+.suited{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;align-items:center}
+.suited span.lbl{font-size:12px;color:var(--muted);font-weight:700;margin-right:3px}
+.suited i{font-style:normal;font-size:12px;font-weight:650;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink2)}
+/* device toggle */
+.device-toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.device-toggle button{border:0;background:transparent;border-radius:999px;height:32px;padding:0 14px;font-size:12px;font-weight:750;color:var(--muted);cursor:pointer;font-family:inherit;transition:background .18s,color .18s,box-shadow .18s}
+.device-toggle button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(20,14,8,.10)}
+/* frames */
+.frame-stage{display:flex;justify-content:center;align-items:flex-start;min-height:560px}
+html[data-device="m"] .only-d{display:none!important}
+html[data-device="d"] .only-m{display:none!important}
+.phone{width:270px;border-radius:38px;padding:8px;background:linear-gradient(160deg,#2A2C31,#111216);box-shadow:0 32px 64px -34px rgba(20,14,8,.62),0 0 0 1px rgba(255,255,255,.07);flex:0 0 auto}
+.phone .screen{border-radius:31px;overflow:hidden;background:#fff}
+.phone img{width:100%;display:block}
+.browser{width:100%;max-width:820px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:0 34px 70px -38px rgba(20,14,8,.62);flex:0 0 auto}
+.browser-bar{height:34px;background:#191B20;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser-bar i{width:8px;height:8px;border-radius:50%;background:#535862;display:block}
+.browser-bar i:nth-child(1){background:#FF6B5E}.browser-bar i:nth-child(2){background:#F5BE4F}.browser-bar i:nth-child(3){background:#58C46B}
+.browser-bar span{margin-left:8px;flex:1;max-width:420px;height:19px;border-radius:6px;background:#262930;color:#AEB3BC;font-size:9.5px;display:flex;align-items:center;padding:0 9px;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden}
+.browser img{width:100%;display:block}
+/* day */
+.day-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.day-head .sec-head{margin-bottom:0}
+.day-layout{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:30px;align-items:start}
+.day-steps{display:flex;flex-direction:column;gap:7px}
+.day-step{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;border:1px solid transparent;background:transparent;border-radius:16px;padding:11px 12px;cursor:pointer;color:var(--ink);font-family:inherit;transition:background .18s,border-color .18s,transform .16s}
+.day-step:hover{background:var(--panel)}
+.day-step.on{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.day-step .t{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);width:40px;padding-top:2px;font-variant-numeric:tabular-nums}
+.day-step.on .t{color:var(--brand)}
+.day-step .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--bg2);color:var(--muted);display:grid;place-items:center;font-size:11px;font-weight:800}
+.day-step.on .n{background:var(--brand);color:#fff}
+.day-step .txt b{display:block;font-size:14px;font-weight:800;line-height:1.4}
+.day-step .txt small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.day-detail{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow-sm)}
+.day-detail h3{font-size:20px;font-weight:850;letter-spacing:-.025em;margin:0 0 7px;line-height:1.35}
+.day-detail p{font-size:13.5px;line-height:1.8;color:var(--ink2);margin:0 0 11px}
+.day-detail ul{list-style:none;padding:0;margin:0 0 13px;display:flex;flex-direction:column;gap:6px}
+.day-detail li{font-size:12.5px;font-weight:600;color:var(--ink2);display:flex;gap:7px;align-items:flex-start;line-height:1.6}
+.day-detail li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto;margin-top:7px}
+.day-ctrl{display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap;row-gap:7px}
+.day-ctrl button,.day-ctrl a{white-space:nowrap;flex:0 0 auto}
+.day-ctrl button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;padding:0 11px;cursor:pointer}
+.day-ctrl button:disabled{opacity:.38;cursor:default}
+.day-ctrl .dots{display:flex;gap:5px;margin-left:auto;flex:0 0 auto}
+.day-ctrl .dots i{width:6px;height:6px;border-radius:50%;background:var(--line2);display:block;transition:width .2s,background .2s}
+.day-ctrl .dots i.on{width:18px;border-radius:999px;background:var(--brand)}
+.day-stage{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:26px;padding:22px 18px 14px;position:relative;overflow:hidden}
+.day-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 80% 0%,var(--brand-soft),transparent 70%);pointer-events:none}
+.day-stage .frame-stage{position:relative;z-index:1;min-height:auto}
+.day-caption{position:relative;z-index:1;text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px;font-weight:600;line-height:1.6}
+/* app gallery */
+.gallery-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:24px;align-items:start}
+.gal-tabs{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow-sm)}
+.gal-group{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);padding:8px 9px 4px}
+.gal-tab{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:12px;padding:9px 10px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left;font-family:inherit;transition:background .16s,color .16s}
+.gal-tab:hover{background:var(--bg2)}
+.gal-tab.on{background:var(--ink);color:var(--bg)}
+.gal-tab .g-ico{width:26px;height:26px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+.gal-tab.on .g-ico{background:rgba(255,255,255,.14)}
+.gal-tab small{margin-left:auto;font-size:10px;font-weight:600;opacity:.55}
+.gal-stage{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:26px;padding:22px 18px 16px;position:relative;overflow:hidden}
+.gal-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 15% 0%,var(--blue-soft),transparent 70%);pointer-events:none}
+.gal-stage .frame-stage{position:relative;z-index:1;min-height:auto}
+.gal-info{position:relative;z-index:1;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 15px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.gal-info h3{font-size:16px;font-weight:850;margin:0 0 4px;letter-spacing:-.015em}
+.gal-info p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0;max-width:560px}
+.gal-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.gal-chips i{font-style:normal;font-size:10.5px;font-weight:650;color:var(--ink2);background:var(--bg2);border-radius:999px;padding:3px 8px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:16px}
+.bento-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:var(--shadow-sm)}
+.bento-card .b-ico{width:30px;height:30px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;margin-bottom:9px;font-weight:900}
+.bento-card h4{font-size:13.5px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.bento-card p{font-size:11.5px;color:var(--ink2);line-height:1.68;margin:0}
+/* studio */
+.studio-modes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:18px}
+.mode-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 19px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.mode-card:before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--brand-soft)}
+.mode-card.alt:before{background:var(--green-soft)}
+.mode-card .m-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 9px;margin-bottom:10px}
+.mode-card.alt .m-tag{color:var(--green);background:var(--green-soft)}
+.mode-card h3{font-size:19px;font-weight:850;letter-spacing:-.02em;margin:0 0 6px;position:relative}
+.mode-card p{font-size:13px;color:var(--ink2);line-height:1.78;margin:0 0 10px;position:relative}
+.mode-card ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;position:relative}
+.mode-card li{font-size:12px;font-weight:600;color:var(--ink2);display:flex;gap:6px;align-items:flex-start}
+.mode-card li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:0 0 auto;margin-top:7px}
+.mode-card.alt li:before{background:var(--green)}
+.flow-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 22px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.flow-row span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.flow-row i{font-style:normal;color:var(--brand);font-weight:900}
+.works-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:15px}
+.work-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+.work-media{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.work-media.video{background:#0C0D10;border-radius:16px;overflow:hidden;position:relative}
+.work-media.video video{width:100%;display:block;border-radius:16px;max-height:430px;background:#000}
+.video-note{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;padding:0 2px}
+.video-note b{color:var(--brand);font-weight:800}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.frame{border:0;padding:0;background:var(--bg2);border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:9/14;display:block;transition:transform .35s cubic-bezier(.22,.8,.28,1)}
+.frame:hover img{transform:scale(1.04)}
+.frame:after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);pointer-events:none}
+.frame em{position:absolute;left:8px;bottom:7px;z-index:1;font-style:normal;font-size:10px;font-weight:700;color:#fff;letter-spacing:.02em}
+.work-body h3{font-size:17.5px;font-weight:850;letter-spacing:-.015em;margin:0 0 5px}
+.work-body p{font-size:12.5px;color:var(--ink2);line-height:1.72;margin:0 0 9px}
+.work-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.work-tags i{font-style:normal;font-size:10.5px;font-weight:650;color:var(--ink2);background:var(--bg2);border-radius:999px;padding:3px 8px}
+.work-meta{font-size:11px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:8px}
+.studio-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+/* customer */
+.cust-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:30px;align-items:start}
+.cust-stage{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:26px;padding:22px 14px 14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.cust-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 50% 0%,var(--brand-soft),transparent 70%);pointer-events:none}
+.cust-tabs{position:relative;z-index:1;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.cust-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;height:30px;padding:0 11px;font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit}
+.cust-tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cust-stage .phone{position:relative;z-index:1;width:248px}
+.cust-cap{position:relative;z-index:1;text-align:center;font-size:11px;color:var(--muted);margin-top:11px;font-weight:600;line-height:1.6;max-width:300px}
+.cust-copy{display:flex;flex-direction:column;gap:0}
+.cust-copy h2{font-size:clamp(25px,3.4vw,36px);line-height:1.22;letter-spacing:-.04em;font-weight:900;margin:0 0 12px}
+.cust-copy>p{font-size:14px;color:var(--ink2);line-height:1.82;margin:0 0 16px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0 0 16px;padding:0;list-style:none}
+.checks li{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.6}
+.checks li:before{content:"✓";flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:1px}
+.note-box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:14px;padding:11px 13px;font-size:12px;color:var(--ink2);line-height:1.72;margin-bottom:15px}
+.note-box b{color:var(--ink)}
+.cust-cta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.demo-link{font-size:11px;color:var(--muted);word-break:break-all;line-height:1.7}
+.demo-link code{font-family:ui-monospace,Menlo,monospace;color:var(--ink2)}
+/* calc */
+.calc-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch}
+.calc-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow-sm)}
+.calc-card h3{font-size:18px;font-weight:850;letter-spacing:-.02em;margin:0 0 4px}
+.calc-card .sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.calc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}
+.calc-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.calc-field .inp{display:flex;align-items:center;background:var(--bg2);border:1px solid transparent;border-radius:13px;padding:0 11px;height:48px;transition:border-color .16s,background .16s}
+.calc-field .inp:focus-within{border-color:var(--brand);background:var(--panel)}
+.calc-field .inp span{font-size:13px;color:var(--muted);font-weight:700;margin-right:3px}
+.calc-field input{width:100%;min-width:0;border:0;background:transparent;outline:none;color:var(--ink);font-size:18px;font-weight:800;font-family:inherit;font-variant-numeric:tabular-nums;height:44px}
+.calc-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.calc-quick span{font-size:11px;color:var(--muted);font-weight:600}
+.calc-quick button{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.calc-quick button:active{background:var(--brand-soft);color:var(--brand)}
+.calc-result{background:var(--bg2);border-radius:18px;padding:15px 15px 13px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc-result small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.calc-result b{font-size:26px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15;display:block}
+.calc-result .paid b{color:var(--green)}
+.calc-result .out b{color:var(--brand)}
+.calc-bar{height:7px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-bottom:12px}
+.calc-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FF8A5E,#FF5A2C);transition:width .28s cubic-bezier(.22,.8,.28,1)}
+.calc-warn{font-size:11.5px;color:#B42318;background:#FEECEB;border-radius:10px;padding:7px 10px;margin-bottom:10px;display:none;font-weight:600}
+.calc-warn.show{display:block}
+.calc-ledger{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.calc-ledger .lr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink2)}
+.calc-ledger .lr span{display:flex;align-items:center;gap:6px}
+.calc-ledger .lr i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--muted);display:inline-block}
+.calc-ledger .lr.now i{background:var(--brand)}
+.calc-ledger .lr b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.calc-ledger .lr.now{background:var(--brand-soft);border-radius:9px;padding:5px 8px;margin:0 -8px;color:var(--ink);font-weight:700}
+.calc-ledger .lr.muted{color:var(--muted);font-size:11px}
+.calc-side{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.calc-side h3{font-size:19px;font-weight:850;letter-spacing:-.02em;margin:0 0 5px}
+.calc-side>p{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0 0 13px}
+.trust-list{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.trust-list li{display:flex;gap:10px;align-items:flex-start}
+.trust-list .n{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:900}
+.trust-list b{display:block;font-size:13px;font-weight:800;line-height:1.45;margin-bottom:1px}
+.trust-list small{display:block;font-size:11.5px;color:var(--ink2);line-height:1.65}
+.calc-side .fine{font-size:10.5px;color:var(--muted);line-height:1.65;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+/* start */
+.start{background:linear-gradient(160deg,#181512,#221B16 55%,#2A1A12);color:#F8F3EC;border-radius:32px;padding:36px 30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612 60%,#261710)}
+.start:before{content:"";position:absolute;right:-100px;top:-140px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,61,.35),transparent 65%);pointer-events:none}
+.start-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:start;position:relative;z-index:1}
+.start .eyebrow{color:#FFB08F;background:rgba(255,122,69,.16)}
+.start .eyebrow:before{background:#FF8A5E}
+.start h2{font-size:clamp(27px,4vw,40px);line-height:1.18;letter-spacing:-.04em;font-weight:900;margin:0 0 10px;color:#fff}
+.start .lead{font-size:14px;line-height:1.82;color:#D8CFC4;margin:0 0 18px;max-width:560px}
+.pilot-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pilot{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:13px 13px 12px}
+.pilot b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#fff;margin-bottom:4px}
+.pilot b i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#FF6A3D;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;flex:0 0 auto}
+.pilot span{display:block;font-size:11.5px;color:#CFC6BB;line-height:1.68}
+.start-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.start-tags i{font-style:normal;font-size:11px;font-weight:650;color:#F5E9DE;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:4px 10px}
+.start-side{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 17px;backdrop-filter:blur(6px)}
+.start-side h3{font-size:16px;font-weight:850;margin:0 0 4px;color:#fff}
+.start-side p{font-size:11.5px;color:#CFC6BB;line-height:1.7;margin:0 0 12px}
+.qr-row{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.qr-box{width:112px;height:112px;border-radius:14px;background:#fff;padding:6px;flex:0 0 auto;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.qr-box img{width:100%;height:100%;display:block}
+.qr-txt{font-size:11.5px;color:#D8CFC4;line-height:1.7}
+.qr-txt b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+.start-links{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.start-link{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;color:#F5EDE4;transition:background .16s}
+.start-link:hover{background:rgba(255,255,255,.10)}
+.start-link small{font-size:10px;font-weight:600;color:#B9AEA1;display:block;margin-top:1px}
+.start-link .go{flex:0 0 auto;color:#FF9A6B;font-weight:800}
+.demo-cred{font-size:10.5px;color:#B9AEA1;line-height:1.65;background:rgba(0,0,0,.16);border-radius:10px;padding:7px 10px;margin-bottom:10px}
+.demo-cred b{color:#FFD9C6;font-weight:700}
+.start-side .fine{font-size:10px;color:#A99D90;line-height:1.65;margin:0}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:8px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 16px;box-shadow:var(--shadow-sm)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font-size:14px;font-weight:750;color:var(--ink);line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:18px;font-weight:500;color:var(--brand);flex:0 0 auto;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq .a{padding:0 0 14px;font-size:12.5px;color:var(--ink2);line-height:1.8;border-top:1px dashed var(--line);padding-top:11px}
 /* footer */
-footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px}
-.foot-in{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.foot-brand{display:flex;align-items:center;gap:9px}
-.foot-brand .mark{width:30px;height:30px;border-radius:10px;font-size:13px}
-.foot-brand b{font-size:13px;font-weight:800;display:block}
-.foot-brand small{font-size:10px;color:var(--muted);display:block}
-.foot-note{font-size:10.5px;line-height:1.8;color:var(--muted);max-width:620px}
-.foot-note b{color:var(--ink2)}
-.foot-links{display:flex;gap:14px;font-size:11px;font-weight:600;color:var(--muted);flex-wrap:wrap}
+.footer{border-top:1px solid var(--line);padding:28px 0 34px;margin-top:20px}
+.foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.foot-brand b{font-size:15px;font-weight:850}
+.foot-copy{font-size:11.5px;color:var(--muted);line-height:1.75;max-width:520px}
+.foot-links{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px;font-weight:700;color:var(--ink2)}
 .foot-links a:hover{color:var(--brand)}
-/* copy fallback */
-.copybox{position:fixed;inset:0;z-index:110;background:rgba(8,9,11,.55);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-.copybox.open{display:flex}
-.cb-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:var(--shadow2)}
-.cb-card>b{display:block;font-size:15px;font-weight:800;margin-bottom:9px}
-.cb-card textarea{width:100%;height:170px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:10px 11px;font-family:inherit;font-size:12px;line-height:1.75;resize:none;outline:none}
-.cb-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.cb-card p{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+.foot-note{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:12px}
+/* modals */
+.modal-mask{position:fixed;inset:0;z-index:120;background:rgba(12,10,8,.62);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-mask.show{display:flex;animation:pfade .18s ease}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;max-width:420px;width:100%;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);animation:ppop .22s cubic-bezier(.2,.9,.25,1.08);max-height:90vh;overflow:auto}
+.modal-box.wide{max-width:min(860px,94vw);padding:12px;background:#0E0F12;border-color:rgba(255,255,255,.1)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding:0 2px}
+.modal-head b{font-size:15px;font-weight:850}
+.modal-head button{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center}
+.modal-box.wide .modal-head b{color:#F5F1EA}
+.modal-box.wide .modal-head button{background:rgba(255,255,255,.12);color:#fff}
+.modal-box img{width:100%;border-radius:14px;display:block}
+.modal-box .qr-big{width:220px;height:220px;margin:6px auto 12px;background:#fff;border-radius:16px;padding:8px}
+.modal-box .m-txt{font-size:12px;color:var(--ink2);line-height:1.7;text-align:center;margin:0 0 12px}
+.modal-box .m-links{display:flex;flex-direction:column;gap:7px}
+.modal-box .m-links a,.modal-box .m-links button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.modal-box .m-links a.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lightbox-cap{color:#E8E2D8;font-size:12px;text-align:center;padding:8px 4px 3px;line-height:1.6}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+@keyframes ppop{from{opacity:0;transform:translateY(10px) scale(.965)}to{opacity:1;transform:none}}
 /* toast */
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#111214;color:#fff;font-size:12px;font-weight:650;padding:10px 16px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.22s;z-index:120;max-width:86vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;background:#17130F;color:#fff;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;z-index:200;pointer-events:none;transition:opacity .2s,transform .22s cubic-bezier(.22,.8,.28,1);white-space:nowrap;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-html[data-theme="dark"] .toast{background:#F5F6F8;color:#111214}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* overflow guards: flex/grid children shrink so horizontal scroll rows never widen the page */
+.day-side,.day-stage,.gal-tabs,.gal-stage,.cust-stage,.cust-copy,.calc-card,.calc-side,.works-grid>*,.why-grid>*,.bento>*,.start-grid>*,.gallery-layout>*,.day-layout>*,.cust-layout>*,.calc-layout>*{min-width:0}
+.day-steps,.gal-tabs{max-width:100%}
+@media (max-width:980px){.day-side,.gal-tabs{width:100%;overflow:hidden}.day-steps{width:100%;min-width:0;overflow-x:auto}.gal-tabs{width:100%;min-width:0;overflow-x:auto}.day-steps::-webkit-scrollbar,.gal-tabs::-webkit-scrollbar{display:none}}
+/* responsive */
+@media (max-width:980px){
+ .nav-links{display:none}.menu-btn{display:grid}
+ .hero-grid{grid-template-columns:1fr;gap:26px}
+ .hero{padding:26px 0 20px}
+ .hero-stage{min-height:auto;padding:10px 0 6px}
+ .hero-phone{width:236px}
+ .float-card{font-size:10.5px;padding:7px 9px}.float-card small{font-size:9px}
+ .fc1{left:0;top:24px}.fc2{right:-4px;top:120px}.fc3{left:-6px;bottom:26px}
+ .hero-stats{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:1fr}
+ .day-layout{grid-template-columns:1fr;gap:16px}
+ .day-steps{flex-direction:row;overflow-x:auto;padding-bottom:4px;margin:0 -4px;scrollbar-width:none}
+ .day-steps::-webkit-scrollbar{display:none}
+ .day-step{flex:0 0 168px;border:1px solid var(--line);background:var(--panel);box-shadow:none}
+ .day-step .t{display:none}
+ .day-step .txt small{display:none}
+ .day-detail{margin-top:10px}
+ .frame-stage{min-height:auto}
+ .gallery-layout{grid-template-columns:1fr;gap:14px}
+ .gal-tabs{flex-direction:row;overflow-x:auto;align-items:center;padding:8px;scrollbar-width:none}
+ .gal-tabs::-webkit-scrollbar{display:none}
+ .gal-group{display:none}
+ .gal-tab{flex:0 0 auto;padding:8px 10px}
+ .gal-tab small{display:none}
+ .bento{grid-template-columns:1fr 1fr}
+ .studio-modes{grid-template-columns:1fr}
+ .works-grid{grid-template-columns:1fr}
+ .cust-layout{grid-template-columns:1fr;gap:18px}
+ .cust-stage{order:2}
+ .cust-copy{order:1}
+ .calc-layout{grid-template-columns:1fr}
+ .start{padding:26px 18px;border-radius:24px}
+ .start-grid{grid-template-columns:1fr;gap:18px}
+ .pilot-steps{grid-template-columns:1fr}
+ .browser{max-width:100%}
+}
+@media (max-width:560px){
+ section{padding:52px 0}
+ .wrap{width:calc(100vw - 32px)}
+ .nav-in{width:calc(100vw - 20px);gap:8px;height:58px}
+ .brand b{font-size:13.5px}.brand small{display:none}.logo{width:32px;height:32px;font-size:16px}
+ .mobile-menu{top:58px}
+ .hero h1{font-size:40px}
+ .hero h1 small{font-size:15px}
+ .hero-cta .btn{height:46px;font-size:13px;padding:0 15px;flex:1 1 auto}
+ .hero-live{width:100%;margin-top:14px}
+ .hstat b{font-size:18px}
+ .checks{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr}
+ .why-card{padding:18px 16px}
+ .day-stage,.gal-stage,.cust-stage{padding:14px 10px 11px;border-radius:20px}
+ .day-detail{padding:15px 14px}
+ .calc-card,.calc-side{padding:17px 14px;border-radius:20px}
+ .calc-row{grid-template-columns:1fr;gap:8px}
+ .calc-result b{font-size:23px}
+ .work-card{padding:11px;border-radius:20px}
+ .work-media.video video{max-height:360px}
+ .cust-tabs button{height:28px;font-size:10.5px;padding:0 9px}
+ .cust-stage .phone{width:232px}
+ .start{padding:22px 14px}
+ .pilot-steps{gap:7px}
+ .foot-grid{flex-direction:column;gap:14px}
+ .btn-lg{height:48px;font-size:14px}
+ .day-ctrl .dots{display:none}
+ .day-ctrl .btn{margin-left:auto}
+}
 </style>
-<link rel="preload" as="image" href="assets/home-light.jpg"><link rel="preload" as="image" href="assets/home-dark.jpg"><meta name="theme-color" content="#FF6A3D"></head>
+</head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <a class="brand" href="#top"><span class="mark">批</span><span class="brand-txt"><b>批发生意助手</b><small>项目总览 × 最新 App · V11.21</small></span></a>
-  <nav class="nav"><a href="#about">简介</a><a href="#app">最新 App</a><a href="#studio-demo">片场试玩</a><a href="#gallery">全 App 界面</a><a href="#features">核心能力</a><a href="#tech">技术架构</a><a href="#status">数据与路线</a><a href="#qr">体验</a></nav>
-  <div class="top-actions">
-    <div class="themepick" id="themePick" role="group" aria-label="外观"><button type="button" data-mode="light" class="on">浅色</button><button type="button" data-mode="system">跟随</button><button type="button" data-mode="dark">深色</button></div>
-    <a class="live" href="http://wholesale.39.96.21.154.sslip.io:8787/short-drama" target="_blank" rel="noreferrer">线上站 ↗</a>
+<div class="bg-deco"></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="批发生意助手"><span class="logo">批</span><span><b>批发生意助手</b><small>给 50+ 老板的经营 + 内容工作台</small></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="页面导航">
+      <a href="#why">为什么用</a>
+      <a href="#day">老板的一天</a>
+      <a href="#app">实机画面</a>
+      <a href="#studio">片场成片</a>
+      <a href="#customer">发给客户</a>
+      <a href="#calc">算账试算</a>
+      <a href="#start">怎么开始</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色">◐</button>
+      <a class="btn btn-sm btn-ink" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上版 ↗</a>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
+    </div>
   </div>
-</div></header>
-
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#why">为什么用 <span>→</span></a>
+    <a href="#day">老板的一天 <span>→</span></a>
+    <a href="#app">实机画面（手机/电脑）<span>→</span></a>
+    <a href="#studio">片场成片 / 视频示例 <span>→</span></a>
+    <a href="#customer">发给客户的商品页 <span>→</span></a>
+    <a href="#calc">算账试算 <span>→</span></a>
+    <a href="#start">今晚就能开始 <span>→</span></a>
+  </div>
+</header>
 <main>
-<section class="hero wrap" id="top">
-  <div class="hero-copy">
-    <div class="eyebrow">V11.21 · 已上线 · 经营流程加固 · 简约高级 · 大字模式</div>
-    <h1>把生意做简单，<br><em>把门店和产品，拍成能发的视频。</em></h1>
-    <p class="lead">批发生意助手，是给批发商与小店老板的「<b>经营 + 内容工具</b>」App：<b>查账、录单、管货、跟客户</b>一个工作台搞定；再说一句你卖啥，AI 帮你把门店和产品写成 15 秒短剧 / 产品介绍，<b>先看剧本、再决定拍不拍、出片后可手动发布并回填到店/问价/成交</b>。我们不承诺流量、到店或成交。</p>
-    <div class="chips"><span>批发商户 AI 经营工作台</span><span>短视频片场 STUDIO</span><span>微信里即开即用</span><span>浅色默认 · 深色跟随系统</span></div>
-    <div class="hero-btns"><a class="btn orange" href="#app">打开最新 App 演示 ↓</a><a class="btn ghost" href="#studio-demo">片场怎么用 →</a></div>
-    <div class="metrics"><div><b>30</b><small>前端页面模块</small></div><div><b>2</b><small>短视频模式</small></div><div><b>77/77</b><small>自动化测试</small></div><div><b>¥0</b><small>本轮 UI 改版花费</small></div></div>
-  </div>
-  <div class="hero-visual">
-    <div class="hero-phone"><img data-img="home-light" alt="最新 App 首页"></div>
-    <div class="float-card f1"><span class="dot"></span><div><b>16 条已出片</b><small>测试批次样例 · 非真实经营</small></div></div>
-    <div class="float-card f2"><span class="badge-o">V11.21</span><div><b>简约高级 · 大字模式</b><small>少小字 · 更清楚 · 老板看得清</small></div></div>
-    <div class="hero-mini"><img data-img="home-dark" alt="深色首页"></div>
-  </div>
-</section>
-
-<section class="section wrap" id="about">
-  <div class="sec-head"><div class="kicker">01 · 一分钟读懂</div><h2>一个工作台，管生意；<br>一个片场，管内容。</h2><p>批发和小店最缺的不是另一个后台，而是「<b>少写字、少动脑、把账算清、把货拍好</b>」的工具。我们把这两件事做进同一个 App，而且从首页到订单、从剧本到成片，都是同一套干净高级的样子。</p></div>
-  <div class="pillars">
-    <div class="pillar"><span class="num">01 / 管生意</span><h3>生意都在一个 App 里</h3><p>订单录入、拍照识图、表格导入、批量识图；商品上架与客户展示页；询价跟进、欠款催收；日报、毛利净利、诊断建议；经营助手说人话就能查数记单。改数据前先让你确认，不会自己乱改账。</p><div class="tags"><span>首页待办</span><span>订单收款</span><span>商品店铺</span><span>客户询价</span><span>经营算账</span><span>经营助手</span></div></div>
-    <div class="pillar"><span class="num">02 / 管内容</span><h3>短视频，不用会拍会写</h3><p>说一句卖啥、想带谁进店，或者点一条真实封面模板：AI 先给剧本与分镜，你看满意再拍。只有两种模式——<b>短剧带货</b>（钩子 / 反转 / 追更，单条或 7 集）与<b>产品介绍</b>（真实门店、突出产品，单条 15 秒）。成片自动带 3 秒到店片尾卡。</p><div class="tags"><span>短剧带货</span><span>产品介绍</span><span>单条 / 7 集</span><span>768P / 2K</span><span>先看剧本</span></div></div>
-    <div class="pillar"><span class="num">03 / 算得清</span><h3>发出去，还能算得清</h3><p>成片配「发布包」：文案、话题、封面字、置顶评论、5 步发布、回客话术一键复制。发完回作品库记「到店 / 问价 / 成交」，哪条真带客一目了然；首页与作品库自动累计数据。</p><div class="tags"><span>发布包</span><span>一键复制</span><span>到店回填</span><span>作品库累计</span><span>代发 / 陪跑服务</span></div></div>
-  </div>
-  <div class="flow"><div class="fl-label">从一句话到一条能带客的视频 · 完整闭环</div><span class="step"><i>1</i>说一句卖啥 / 拍什么</span><span class="arr">→</span><span class="step"><i>2</i>出剧本与分镜</span><span class="arr">→</span><span class="step"><i>3</i>满意再出片</span><span class="arr">→</span><span class="step"><i>4</i>发布包复制文案与步骤</span><span class="arr">→</span><span class="step"><i>5</i>发抖音 / 视频号</span><span class="arr">→</span><span class="step"><i>6</i>客人到店说“看短剧来的”</span><span class="arr">→</span><span class="step"><i>7</i>回填到店 / 问价 / 成交</span><span class="arr">→</span><span class="step"><i>8</i>作品库越攒越会选</span></div>
-</section>
-
-<section class="section wrap" id="app">
-  <div class="sec-head"><div class="kicker">02 · 最新 App</div><h2>点一点，就是最新版的样子。</h2><p>手机里是 <b>V11.21 真实构建</b>的界面（26 张截图为 V11.14 真实构建；V11.21 对照 WorkBuddy 全功能验收报告修完 4 个 P0 + 9 个 P1 + 17 项 P2，界面仅少量文案/按钮调整，未全套重拍；390×844，微信内置浏览器 UA 模拟）。底栏 5 个 Tab、页面切换、『我的』里的外观、『短剧片场』的两种模式都能直接点；右上角还能切浅色 / 跟随系统 / 深色。先点着看看，再看下面的片场试玩。</p></div>
-  <div class="showcase">
-    <div class="phone-wrap">
-      <div class="phone" id="phone">
-        <img id="phoneImg" alt="App 预览">
-        <button type="button" class="hot" id="hotBanner" title="去短剧片场" style="left:2.5%;right:2.5%;top:8.6%;height:19.4%;border-radius:22px"></button>
-        <div class="hot-nav" id="hotNav"><button type="button" data-page="home" title="首页"></button><button type="button" data-page="ops" title="内容"></button><button type="button" data-page="assistant" title="助手"></button><button type="button" data-page="orders" title="订单"></button><button type="button" data-page="me" title="我的"></button></div>
-        <div class="hot-me" id="hotMe"><button type="button" data-mode="light" title="浅色"></button><button type="button" data-mode="system" title="跟随系统"></button><button type="button" data-mode="dark" title="深色"></button></div>
-        <div class="hot-sd" id="hotSd"><button type="button" data-sdmode="drama" title="短剧"></button><button type="button" data-sdmode="product" title="产品介绍"></button></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal in">
+        <span class="eyebrow">给 50+ 批发档口和社区小店的 AI 工作台</span>
+        <h1>把生意，<em>做简单。</em><small>账算得清，视频拍得出，客人到店记得住。</small></h1>
+        <p class="hero-lead">不用学软件，直接说人话。商品、订单、收款、算账、客户，一个工作台全说清；不会写脚本、不会拍视频？片场说一句卖什么，15 秒短剧或产品介绍就能出片，还自带你店名和到店口播。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#day">看看老板的一天 <span>↓</span></a>
+          <a class="btn btn-ink btn-lg" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a>
+          <button type="button" class="btn btn-ghost btn-lg" data-open="qr">扫码在微信看</button>
+        </div>
+        <div class="hero-trust"><span><i></i>已上线 V11.21</span><span><i></i>微信里直接打开，不用下载 App</span><span><i></i>手机 / 电脑同步</span><span><i></i>86 项自动测试通过</span></div>
+        <div class="hero-live"><span>线上真机</span><code>http://wholesale.39.96.21.154.sslip.io:8787/</code><button type="button" class="mini-copy" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/">复制链接</button></div>
       </div>
-      <div class="phone-cap"><span class="dot"></span>可点击 · 当前：<b id="curPageLabel">首页</b></div>
-    </div>
-    <aside class="controls">
-      <div class="ctl-block"><label>选一个页面</label><div class="pagechips" id="pageChips"></div></div>
-      <div class="ctl-block"><label>外观 · 全页一起切</label><div class="seg" id="showTheme"><button type="button" data-mode="light">浅色</button><button type="button" data-mode="system">跟随系统</button><button type="button" data-mode="dark">深色</button></div></div>
-      <div class="ctl-block" id="sdModeBlock"><label>短剧片场 · 当前模式</label><div class="seg" id="showSdMode"><button type="button" data-sdmode="drama">短剧 · 博流量</button><button type="button" data-sdmode="product">产品介绍 · 突出产品</button></div></div>
-      <div class="tip" id="pageTip"></div>
-      <ul class="try-list"><li>点手机底栏：首页 / 内容 / 助手 / 订单 / 我的（V11.11「拍抖音」已改名「内容」）</li><li>进「我的」，直接点截图里的 <b>浅色 / 跟随系统 / 深色</b></li><li>进「短剧片场」，点手机里的 <b>短剧 / 产品介绍</b> 切换（本页截图已按 V11.11 重拍）</li><li>在首页或内容点黑橙大卡，也能直达片场</li></ul>
-    </aside>
-  </div>
-</section>
-
-<section class="section wrap" id="studio-demo">
-  <div class="sec-head"><div class="kicker">03 · 片场试玩</div><h2>说一句卖啥，看它怎么变成能发的视频。</h2><p>这是一个<b>离线互动演示</b>：用的都是项目真实素材——真实模板封面、真实历史剧本、真实历史成片。点「先看剧本」看编导卡，再点「拍成视频」看样例成片与发布包；全程<b>不联网、不调用 AI、不花一分钱</b>。</p></div>
-  <div class="studio-shell">
-    <div class="s-left">
-      <div class="s-head"><div class="seg" id="demoMode"><button type="button" data-m="drama" class="on">短剧 · 博流量</button><button type="button" data-m="product">产品介绍 · 突出产品</button></div><span class="s-store">当前店铺 · 新发地老周调料批发</span></div>
-      <div class="s-label">1 · 选一条灵感 <small>点封面即选中</small></div>
-      <div class="rail" id="demoRail"></div>
-      <div class="s-label" id="demoProductLabel">2 · 这集带什么货？ <small>选一个，或先不指定</small></div>
-      <div class="chips select" id="demoProducts"></div>
-      <div class="s-note" id="demoNote">样例剧本以「四川汉源花椒 一级」为演示商品；真实 App 里会按你实际选的商品与店铺资料来写。</div>
-      <div class="s-cta"><button type="button" class="btn orange" id="btnPreview">先看剧本 · 不扣视频费 →</button><span class="s-small">先满意，再拍片</span></div>
-    </div>
-    <div class="s-right"><div id="demoStage" class="stage"></div></div>
-  </div>
-  <div class="demo-foot-note">※ 离线演示，不产生任何 AI / 视频费用。内嵌短剧成片为历史真实生成样例 + <b>V11.11 新版 3 秒到店片尾卡</b>（演示店旧成片已重制：原有旧卡的裁掉旧卡再接新卡、原本无卡的补上新卡；720P 压缩展示）；产品介绍成片以历史真实画面展示。真实 App 的「先看剧本 / 换一版 / 拍成视频 / 发布包 / 到店回填」逻辑完整可用。</div>
-</section>
-
-<section class="section wrap" id="gallery">
-  <div class="sec-head"><div class="kicker">04 · 全 App 界面</div><h2>不只是片场，整个 App 都换了。</h2><p>V11 把「片场 STUDIO」的设计语言做成全 App 的统一样式：<b>白底（默认）+ 墨黑 + 单一暖橙</b>；卡片、按钮、分段、底栏、图标全部统一，同时收掉解释性小字。点任意一张可放大；右上切「深色」看全站跟随。</p></div>
-  <div class="gal-bar"><div class="seg" id="galTheme"><button type="button" data-g="light" class="on">浅色</button><button type="button" data-g="dark">深色</button></div><span class="gal-hint" id="galHint">当前：浅色 · 12 个页面 · 点击放大</span></div>
-  <div class="gal" id="galGrid"></div>
-</section>
-
-<section class="section wrap" id="beforeafter">
-  <div class="sec-head"><div class="kicker">05 · 改版前后</div><h2>同一页，两套骨架。</h2><p>V11 之前，除了片场，其他页面还是灰底、蓝按钮、彩色图标和满屏小字；V11 把它们全部收进同一套白底、墨黑、暖橙的片场语言里，并把解释性小字精简掉。</p></div>
-  <div class="ba-grid" id="baGrid"></div>
-</section>
-
-<section class="section wrap" id="features">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.3-4.1-.9L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></symbol>
-    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 4 5.5"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5v-4Z"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
-    <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-7v16L3 13Z"/><path d="M7 13v5a2 2 0 0 0 2 2h1"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M18.5 16.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
-  </defs></svg>
-  <div class="sec-head"><div class="kicker">06 · 核心能力</div><h2>不是一个只会生成视频的工具，<br>是老板每天真会打开的 App。</h2><p>经营与内容在同一个数据里：订单、客户、商品、作品、回填数据相互打通；视频不是孤立的“作品”，而是带店名、带片尾卡、带回填动作的内容物料。能不能带来客人，要看真实发布与到店回填——目前还没有真实证据。</p></div>
-  <div class="feat-grid">
-    <div class="feat"><div class="fi"><svg><use href="#i-home"/></svg></div><h3>今日经营 · 首页</h3><p>今日销售、毛利、净利、未收；待办事项（收欠款、跟客户、今日拍摄）直接可点完成；常用功能一屏直达。</p><div class="fm"><span>销售/毛利/净利</span><span>应收提醒</span><span>今日待办</span><span>快捷入口</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-chat"/></svg></div><h3>经营助手</h3><p>说一句“今天卖了多少”“帮我记一笔订单”“写条口播”；还能识别订单截图。涉及改数据会先弹出确认单，确认后才写入。</p><div class="fm"><span>自然语言查数</span><span>记单/脚本</span><span>截图识别</span><span>改前确认</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-receipt"/></svg></div><h3>订单与收款</h3><p>手工录入、拍照识图、Excel 导入、批量识图；现收 / 部分收款 / 赊账 / 作废；金额、成本、毛利自动算，缺成本会提醒。</p><div class="fm"><span>录入/识图/导入</span><span>收款状态</span><span>成本毛利</span><span>订单详情</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-box"/></svg></div><h3>商品与客户展示页</h3><p>商品上下架、价格/成本/库存；一键生成客户展示页与商品链接，客户能看货、询价；还能给商品写抖音口播。</p><div class="fm"><span>商品管理</span><span>展示页</span><span>询价入口</span><span>口播文案</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-users"/></svg></div><h3>客户与询价</h3><p>询价线索跟进、转客户、标记完成；欠款清单与催收话术；自动累计到店 / 问价 / 成交，判断哪条内容真带客。</p><div class="fm"><span>询价跟进</span><span>客户列表</span><span>欠款催收</span><span>到店回填</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-wallet"/></svg></div><h3>经营算账</h3><p>日报、近 7 天、本月、自定义区间；销售额、毛利、经营支出、净利；「今天先盯这 3 件事」直接告诉你先收钱、补成本还是先开单。</p><div class="fm"><span>经营日报</span><span>利润口径</span><span>诊断建议</span><span>支出记录</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-video"/></svg></div><h3>片场 STUDIO · 两种模式</h3><p>短剧带货（博流量：反套路/真实/有信息量，单条或 7 集）与产品介绍（突出产品：按品类真实场景 + 纯产品细节/真人出镜）。<b>V11.12 升级</b>：灵感模板按品类匹配（调料/五金/服装/鲜花/蛋糕/食品/水果/日用等，非调料品类用品牌色插画封面，不再满屏花椒照片）；提示词加入「品类导演简报」——服装拍衣架/面料/上身，鲜花拍花束/修剪/包扎，蛋糕拍切开/夹层/装盒，五金拍工具/量尺/试用，不再把食品那套硬套所有行业；同时更新 2026 短视频创作规则（反套路/不狗血/不广告腔）。先看剧本再决定、AI 成片 15s + 3s 到店片尾卡。</p><div class="fm"><span>短剧带货</span><span>产品介绍</span><span>单条/7集</span><span>768P/2K</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-mega"/></svg></div><h3>发布包 · 发出去不费脑</h3><p>一键复制发布文案（标题+结尾+话题）、置顶评论、回客话术；5 步发布照着点；还提供「代发视频 / 代拍一条 / 7 集代拍代发 / 陪跑代运营」留资入口。</p><div class="fm"><span>文案/话题/置顶</span><span>5步发布</span><span>回客话术</span><span>代发陪跑</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-layers"/></svg></div><h3>内容工具箱 & 作品库</h3><p>模板工坊模板（短视频/营销图/文案/话术）、写脚本、7 天内容计划、视频案例库、发布复盘、运营技能库；作品库统一收口，记录发布数据。（同行洞察因数据额度用完已下线）</p><div class="fm"><span>模板工坊</span><span>写脚本</span><span>7天计划</span><span>案例/复盘</span></div></div>
-    <div class="feat"><div class="fi"><svg><use href="#i-spark"/></svg></div><h3>V11 统一设计系统</h3><p>浅色默认（白底/墨黑/暖橙）、深色、跟随系统；「我的 / 店铺设置 / 片场」共用一份外观设置；统一图标、卡片、分段、底栏；砍掉大片解释性小字。</p><div class="fm"><span>浅色默认</span><span>深色/跟随系统</span><span>全局外观</span><span>小字精简</span></div></div>
-  </div>
-</section>
-
-<section class="section wrap" id="tech">
-  <div class="sec-head"><div class="kicker">07 · 技术架构</div><h2>轻、稳、能自己跑起来。</h2><p>前端纯 React + TypeScript，没有沉重 UI 框架；后端只靠 Node 原生能力 + SQLite 单文件，零运行时依赖；AI 与视频生成作为可插拔能力层；单端口部署，手机微信直接打开。</p></div>
-  <div class="tech-grid">
-    <div class="tech-diagram">
-      <div class="td-box"><b>用户</b><span>微信内置浏览器 · 手机 · 电脑；扫码或点链接即开；可添加到桌面</span></div>
-      <div class="td-arrow">↓</div>
-      <div class="td-box hl"><b>前端 SPA · React 18 + TypeScript + React Router 6</b><span>自研构建（无 UI 框架）· 30 个页面模块 · 9 个公共组件 · 手写图标集 · V11 全局主题与 Studio 设计系统</span></div>
-      <div class="td-arrow">↓ &nbsp;/api&nbsp; JSON · cookie 会话 · 权限</div>
-      <div class="td-box"><b>Node 服务 · Node ≥ 22 原生 http（零运行时依赖）</b><span>40+ 业务模块：认证/商户隔离、订单、商品、客户、算账、经营助手、片场短剧、模板工坊、发布复盘、代发留资、后台管理… · 77 项自动化测试</span></div>
-      <div class="td-arrow">↓</div>
-      <div class="td-row"><div class="td-box"><b>SQLite 单文件库 + uploads</b><span>业务数据、账目、作品、对话与任务</span></div><div class="td-box"><b>AI 能力层</b><span>经营助手对话 · 剧本/文案 · OCR 识图 · 图片生成 · 视频生成</span></div><div class="td-box"><b>媒体后处理</b><span>竖屏 9:16 · 768P / 2K · 15s 正片 + 3s 到店片尾卡</span></div></div>
-      <div class="td-arrow">↓</div>
-      <div class="td-box"><b>部署 · 阿里云 Ubuntu + systemd</b><span>edge-proxy 单端口 8787 分流（wholesale / Attest / portfolio）· 健康检查 · 一键部署脚本 · 上下文打包（含测试）</span></div>
-    </div>
-    <div class="tech-side">
-      <div class="tcard"><h3><i></i>工程质量</h3><p><b>84/84 自动化测试通过</b>（含 5 项「品类导演/提示词」静态测试）；TypeScript 严格检查 + 自研构建；13 页 × 浅/深 = <b>26 张</b>真机尺寸截图已按 V11.21 重拍：字号更大/小字更少；0 JS 错误、390 无横向溢出；另在 QA 店实测大字模式（我的→大字模式开关，手机端整体放大 16%，各主页面无溢出、底部导航完整，刷新后仍记住）与隐藏语音话筒后的助手/片场页面。</p></div>
-      <div class="tcard"><h3><i></i>设计系统</h3><p>一套 tokens 同时驱动浅色与深色：<b>白底 #FFFFFF / 墨黑 #111214 / 暖橙 #FF6A3D</b>；深色石墨 <b>#0A0B0D / #14161A</b>；统一卡片、分段、按钮、胶囊、输入、底栏与图标；旧页面写死的颜色全部改为跟随主题的变量。</p></div>
-      <div class="tcard"><h3><i></i>AI 与成本控制</h3><p>先看剧本、满意再拍；先看剧集大纲、逐集再拍；每笔视频按画质档生成；<b>对客界面只讲画质（标准版 768P / 高清版 2K），内部成本只在运营后台</b>；写操作先确认；<b>V11.8–V11.11 修复零 AI 调用、零生视频；V11.12 视频生成升级、V11.13 UI 调整与 V11.21 经营流程加固均未调用 AI/未生视频、零费用</b>。</p></p></div>
-      <div class="tcard"><h3><i></i>数据与安全</h3><p>按商户隔离数据；老板 / 员工角色权限区分；改价、作废、支出、设置仅老板可操作；对客界面不展示任何模型 / 供应商信息；所有密钥只留在服务器环境变量，不进入前端与交付文件。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" id="status">
-  <div class="sec-head"><div class="kicker">08 · 样例数据与项目状态</div><h2>已经在跑，但还没被真实付费验证的 P0 产品。</h2><p>下面是演示店「新发地老周调料批发」的<b>测试批次样例数据</b>与成本口径；数据截至 2026-12-19。最新 <b>V11.21 已上线（app.75cd6e5d）</b>：V11.12 的 AI 视频生成板块升级（品类导演/全品类提示词/灵感模板按品类）+ <b>V11.21 简约高级与大字模式</b>（删掉助手与片场的语音/话筒入口；首页、片场、内容工具箱、我的、灵感弹层等去掉大段小字与说明，留白与层级更干净；我的页新增「大字模式」开关：手机端整体放大 16%、保留触控与底部导航、刷新后记得；展示页 26 张截图按 V11.21 重拍）。此前：V11 全 App 统一设计 + 问题清单 7 项 P0 修复 + V11.10 内容生成修复（新版 3 秒片尾卡、老板称呼、默认选品）+ V11.11 按《独立评测》修复（买家页地址/电话/暖橙、先看剧本免费为主按钮、价格/卖点/地址进剧本/片尾卡/发布包、0 单不报假诊断、首页今日未开单、同名系列区分、隐私政策/用户协议、内容工具改名）+ <b>V11.12 AI 视频生成板块升级</b>（品类导演简报：调料/五金/服装/鲜花/蛋糕/食品/水果/日用/通用 9 类；产品介绍提示词全品类化，不再硬编码花椒/麻袋/试吃；单条/7 集/产品介绍统一注入 2026 与时俱进创作规则与品类红线；灵感模板按品类自动换题库与封面；新增 5 项提示词静态测试）。<b>诚实说明：演示店 50 条作品是 2026-12-18/19 的测试批次样例，不是真实经营；目前没有真实付费客户，也没有可验证的「内容带来到店/成交」记录。</b></p></div>iv>
-  <div class="stat-strip">
-    <div class="stat"><b>77/77</b><span>自动化测试通过</span></div>
-    <div class="stat"><b>0</b><span>本轮 JS 错误 / 横向溢出</span></div>
-    <div class="stat"><b>30</b><span>前端页面模块</span></div>
-    <div class="stat"><b>16<em>条</em></b><span>测试批次样例已出片</span></div>
-    <div class="stat"><b>50</b><span>测试批次作品总数</span></div>
-    <div class="stat"><b>¥0</b><span>本轮修复花费</span></div>
-  </div>
-  <div class="status-grid">
-    <div class="data-card">
-      <h3>演示店数据 & 计费口径</h3>
-      <table class="dt">
-        <tr><td>演示店铺</td><td><b>新发地老周调料批发</b> · 食品副食批发 · 北京丰台新发地调料市场 A 区 18 号（演示样例数据）</td></tr>
-        <tr><td>经营样例</td><td>商品 <b>5</b> 个 · 订单 <b>4</b> 笔（合计 <b>¥2,019</b>）· 客户 / 询价 <b>4</b> 条；其中已收 3 笔、部分收款 1 笔</td></tr>
-        <tr><td>片场样例</td><td>作品 <b>50</b> 条 · 已出片 <b>16</b> 条 · 7 集已出 1 集；全部是 <b>2026-12-18/19 测试批次</b>，不是真实经营；回填计数全为 0（未真实回填）；演示店 19 条已出片已重制为新版片尾卡（含地址；原始无 price 的旧记录卡片不显示价格）；演示店已标注「演示数据」并不展示获客计数</td></tr>
-        <tr><td>短剧样例</td><td>7 集连续短剧《一撮麻》已出 1 集、其余 6 集仅剧本；单条样例《嘴上说不要，手却很诚实》已出片；产品介绍样例《汉源花椒一级…》已出片</td></tr>
-        <tr><td>视频画质档</td><td><b>标准版 768P · 高清版 2K</b> · 单条 15 秒或 7 集逐集拍 · <b>先看剧本不扣视频费</b> · 每集正片 15s + 3s 到店片尾卡 · 对客界面不展示内部成本；<b>售价 / 套餐 / 支付尚未上线</b></td></tr>
-        <tr><td>AI 使用</td><td>本轮 V11.8–V11.21：<b>未生成视频、无视频费用</b>；V11.21 UI 调整仅前端/无 AI；V11.10 实测文字 AI（剧本 1 次 + 评测方助手查账 1 次）；V11.11 实测文字剧本 1 次 + 7 集两组；V11.12 视频生成板块升级<b>未调用 AI/未生视频</b>（仅静态提示词测试与 UI 检查）；成本以实际账单为准；历史模型账户余额 23.65（截至 2026-12-19 01:03，未再核对）</td></tr>
-      </table>
-    </div>
-    <div class="data-card">
-      <h3>现在到哪了</h3>
-      <div class="road">
-        <div class="road-item done"><span class="rd">✓</span><div><b>线上 V11.21 已部署</b><span>线上 hash <b>app.75cd6e5d</b>；V11.21 追加（UI 聚焦修复 + 助手气泡改版 + 订单录入更疏朗 + 丝滑动效）：片场键盘弹出改为干净的专注输入态（顶部只留“写一条短剧/产品介绍 · 带货：xxx · 档位”，不再露出半截灵感/资料/统计；键盘收起自动恢复）；经营助手改成清楚的气泡对话（橙色助手头像+“经营助手/我”标签+白底描边卡片气泡+蓝色用户气泡+胶囊复制/重试+“还能接着问”建议卡和看账/去片场入口，页面不再空）；录入订单整体放大疏朗（分区标题橙色标、输入框/商品卡片/收款/底部保存更大间距与字号）；全站动效升级为 GPU 友好的 transform/opacity：首页版块依次上浮、片场模板/助手消息入场、底部弹层/对话框顺滑弹出、按压缩放跟手；去掉底栏/遮罩/订单顶底的高开销 backdrop-filter、骨架屏 background-position 位移和整页 transform 重排；此前 V11.20：首页版块略放大更饱满、片场输入框固定单行32px、键盘收起自动恢复导航/输入栏、经营助手同步；此前 V11.19：真实商家模拟双报告后成片层修复：首页版块略放大、留白更舒展更饱满（banner 138→160px、常用功能图标 33→40px、待办行更大、头部 32px；新店/1 待办/2 待办/3 待办分别适配，390 正常最后待办离导航 43/15/49px，大字/375 可滚且滚到底不被挡）；片场输入框改固定单行高度（内容多内部滚动），点进去/打字/键盘收起不再“高一段”；键盘模式只在真弹软键盘时启用，键盘收起自动恢复底部导航/输入栏/胶囊（无需再点一下），点底部以外自动收键盘；经营助手同步同一套键盘修复；片场小标签 9→10–10.5px；31 路由 390 正常/大字/375/深色巡检页面无横向溢出、无 JS 错、无失败请求；此前 V11.19：真实商家模拟双报告后成片层修复：去掉成片“片场 STUDIO”自有水印；音频限峰（loudnorm+alimiter，两条重制后真峰由 +0.43/+1.51 降到 -3.23/-2.54 dBTP）；片尾/发布包/列表按短剧与产品介绍区分（产品介绍改“本条推荐/看产品视频来的/人工智能生成的产品介绍”，短剧仍“看短剧来的”）；口播店名去括号注释；产品视觉硬特征（冰糖心要拍到琥珀色糖心切面）与“纸箱/道具文字零容忍”写入提示词；真实小店/50 岁老板形象/口播 3 句≤14 字节奏；客户弹层 Escape 可关且可再开、旧片重制片尾卡/去水印/限峰（未重新生成视频）；按钮/文案更直白（做完了/看今天的账/添加到手机桌面/收费前会提前公告/输入框提示）；测试 86/86；此前 V11.18：双报告（豆包 84.6 / WorkBuddy 83.5）问题修复——客户列表行改语义按钮并可点开详情、首页陈旧待办自动完成（补成本/欠款/跟进条件消失即收）、短剧事实铁律（不再把所选商品说成最贵/最多、推荐点名真实商品、不虚构小箱/礼盒等规格；模板同步改写）、/plan 首次秒开基础版（185ms，重排才调 AI）、产品介绍分镜可见、净利（估）口径解释、/api/scripts/generate 去 cost/usage、/api/health 去模型名、登录限流提示等待时间；测试 85/85；此前 V11.17：首页可滑动/底部待办不再被导航遮挡（底部安全区+新店横幅收紧）、剧本生成强制贴合店铺与产品（资料不全/没选产品直接中文拦截、不调 AI；删除“先不指定”；提示词加“贴合本店铁律”，无产品旧剧本不可再拍视频）；此前 V11.16：验收剩余项收口——收款流水（每笔金额+方式都保留、订单详情「收款记录」可查、旧单兜底提示）、/catalog 首屏二维码延后空闲绘制（清缓存实测 369ms 可见、原 6 秒未复现）、片场底部胶囊换行不被裁、大字模式灵感弹层在视口内且滚动可点「不上传，直接写」；此前 V11.15：WorkBuddy 全功能验收修复——4 个 P0（记收款累计不覆盖、客户详情弹层、待拍摄剧本回看+videoPrompt、补成本自动回填历史订单+一键重算）与 9 个 P1（已匹配老客户标签、连接中心原生展开、应收/运费口径、设置页去内部词、称呼头像兜底、品类匹配提示、助手待确认提醒、二批资料拦截）全部修复并实测；测试 84/84；此前 V11.14：经营流程加固——新店0→1全流程（资料/商品/订单/部分收款/支出/算账/公开询价/转客户）实测通过；修复0单算账仍显示“成本数据完整”的旧文案（现为“还没有订单，暂无成本与毛利可算”，毛利/净利脚注显示“暂无订单”）；修复已转客户的询价仍挂着“转为客户”按钮（现显示“已转客户·查看客户”）；26张截图重拍其中算账浅/深2张按新文案更新；AI 视频生成板块升级（9 大品类导演简报、全品类产品介绍提示词、不再硬编码花椒/麻袋/试吃、2026 与时俱进创作规则、灵感模板按品类匹配+艺术封面、7 集价格口径统一、测试 84/84；未调用 AI/未生视频）；V11 全 App 统一设计 + P0 7 项 + V11.10 内容生成修复 + V11.11 独立评测修复（买家页补全地址/电话/暖橙并拦截缺资料分享；片场主按钮=先看剧本免费；价格/卖点/地址贯穿剧本→片尾卡→发布包；0 单不报假成本；首页今日未开单；同名系列加后缀；隐私政策/用户协议；内容/模板工具改名；片尾卡编码串行使并发不压垮小服务器；微信内助手语音按钮改「键盘话筒」引导；代发入口改预约制说明；历史失败原因 API 再清洗；提示词加画面一致性/只保留主招牌；演示店 19 条旧成片已全部重制为新版片尾卡，原片备份在服务器）。真实付费与到店证据仍待真实试点。</span></div></div>
-        <div class="road-item done"><span class="rd">✓</span><div><b>线上验收通过（深/浅色全覆盖）</b><span>微信 UA 390×844 线上实测：登录页演示账号已隐藏；新商户首屏为「开张第一件事」新手卡、算账 0 单给「先拍一条」；片场画质弹层不再出现金额；演示店各页有「演示店 · 样例数据」标识；站内回填提醒实测（发布 4 天 → 提醒 → 记一笔 → 本月到店 +1）；/shoot 拍摄清单页、/works 新状态标签正常；0 JS 错误、无横向溢出。</span></div></div>
-        <div class="road-item next"><span class="rd">3</span><div><b>收钱闭环 + 真实案例</b><span>支付 / 套餐 / 权益 / 发票尚未接（等定价想清楚）；先做 3 个真实付费试点与到店案例；微信服务号/短信提醒待通道；同行洞察因第三方额度暂不可用，入口已先下线。</span></div></div>
-        <div class="road-item later"><span class="rd">4</span><div><b>更远：多商户 / 白标 / 真机打磨</b><span>多门店 / 多员工 / 代运营工作室白标后台；生成中骨架屏、视频首帧封面、微动效；更多行业模板与模板市场。</span></div></div>
-        
-      </div>
-      <div class="note-box"><b>诚实边界：</b>这是一个 P0 可运行产品，不是大规模商业版。<b>演示店数据是 2026-12-18/19 测试批次样例，回填全为 0，没有真实付费客户与到店成交证据</b>；我们不再把“获客”当作已证事实来宣传，先按“经营 + 内容工具”卖，真实试点后再谈效果。同行洞察因额度用完已下线；微信内语音仅能用键盘话筒降级；「找老周代发」为预约制、单人交付、暂无正式报价；服务器为 2 核 / 1.6GB 小规格，片尾卡编码已串行限线程，仍建议后续升配或把重编码移出生产机。<b>支付 / 套餐 / 权益 / 发票尚未上线</b>，片场不展示内部成本；任何新视频生成都会先征得老板同意；不承诺爆款；抖音 / 视频号发布目前需人工操作（不自动发布）；视频由 AI 生成，我们只保证流程与交付物，不对成片效果作绝对保证。演示店为样例数据，页面已全局标注「演示店 · 非真实经营结果」，并隐藏演示店获客计数；登录页不再公开展示演示账号。手机界面截图来自微信 UA + 无头浏览器模拟，不是实体手机；少数深层旧弹窗仍未逐屏精修。</div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" id="qr">
-  <div class="qr-card">
-    <div class="qr-copy">
-      <div class="kicker">09 · 现在就看</div>
-      <h2>扫码看线上 App，<br>或直接转发这份单文件。</h2>
-      <p>本文件所有图片、样例视频、二维码均已内嵌：不用联网也能打开、可以离线转发给老板 / 老师 / 投资人。要上手最新 V11.21，请在本机打开演示；要上手机，扫右侧二维码进线上站（线上已是最新构建）。</p>
-      <div class="qr-info">
-        <div><label>线上地址</label><a href="http://wholesale.39.96.21.154.sslip.io:8787/short-drama" target="_blank" rel="noreferrer">http://wholesale.39.96.21.154.sslip.io:8787/short-drama</a></div>
-        <div><label>测试账号</label>演示 / 测试账号请联系老周获取（不对外公开；登录页已隐藏）</div>
-        <div><label>状态</label><b>线上已是 V11.21（app.75cd6e5d）</b>：扫码即见最新 UI；本展示页与 <a href="https://bbbenjamim.github.io/wholesale-ai-showcase/" target="_blank" rel="noreferrer">手机优化版</a> 已同步重拍/重建为最新版；展示页在线版：<a href="https://bbbenjamim.github.io/wholesale-ai-showcase/" target="_blank" rel="noreferrer">手机优化版（GitHub Pages）</a>，或 <a href="http://wholesale.39.96.21.154.sslip.io:8787/project.html" target="_blank" rel="noreferrer">自有域名 /project.html</a>。</div>
+      <div class="hero-stage reveal in">
+        <div class="float-card fc1"><span class="fc-ico">账</span><span><b>账，一眼看清</b><small>今天卖了 · 毛利 · 净利 · 还没收</small></span></div>
+        <div class="float-card fc2"><span class="fc-ico">片</span><span><b>说一句，就出片</b><small>短剧 / 产品介绍 · 15 秒</small></span></div>
+        <div class="float-card fc3"><span class="fc-ico">客</span><span><b>发出去，有回音</b><small>询价 · 到店 · 成交回填</small></span></div>
+        <div class="hero-phone"><img src="assets/p/home-m.jpg" alt="批发生意助手首页（手机）" loading="eager"></div>
       </div>
     </div>
-    <div class="qr-box"><img data-img="qr" alt="短剧带货二维码"><b>短剧带货 · 手机扫码</b><span>微信扫一扫 / 长按识别</span></div>
+    <div class="hero-stats reveal">
+      <div class="hstat"><b>1 个台</b><span>经营账本 + 内容片场 + 客户询价</span></div>
+      <div class="hstat"><b>2 种片</b><span>15 秒短剧 / 产品介绍，都能拍</span></div>
+      <div class="hstat"><b>0 安装</b><span>微信里点开链接就能用</span></div>
+      <div class="hstat"><b>0 元</b><span>现在体验，先跑出效果再谈合作</span></div>
+    </div>
+  </div>
+</section>
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">为什么是它</span>
+      <h2 class="sec-title">老板每天要操心的，其实就三件。</h2>
+      <p class="sec-desc">生意不是不努力，是事情太碎：账在脑子里、客户在微信里、视频想拍又不会。我们把这三年事塞进一个手机里。</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="num">01</div>
+        <span class="tag">管账</span>
+        <h3>今天卖了、赚了、谁还欠着，一眼看清。</h3>
+        <p>首页四个数直接摆在最上面：今天卖了、毛利、净利、还没收。每笔收款逐笔留方式（微信/现金/转账），以前收的不会被覆盖；改单、作废、缺成本、补成本都有记录，不怕算糊涂。</p>
+        <div class="pain"><b>不用再：</b>翻微信聊天记录、拿计算器按半天、月底对不上账。</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">02</div>
+        <span class="tag">拍视频</span>
+        <h3>不会写、不会拍，说一句卖什么就能出片。</h3>
+        <p>片场提供短剧和产品介绍两种模式：选一个按行业匹配的灵感，再选你家一个产品，先看剧本免费；满意了再拍成 15 秒视频。店名、老板称呼、产品、价格、到店口播都从你的店来，不拍通用段子。</p>
+        <div class="pain"><b>不用再：</b>求人写脚本、找代运营花几千块、自己对着镜头不知道说啥。</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">03</div>
+        <span class="tag">带客到店</span>
+        <h3>发出去，客人能在哪看到你、留下什么，都记得住。</h3>
+        <p>把视频发抖音/朋友圈，把商品展示页链接或二维码发客户：客户自己看货、看价格、打电话、留询价。询价自动进「客户与询价」，到店/问价/成交可以回填，发了到底有没有用，心里有数。</p>
+        <div class="pain"><b>不用再：</b>发完不知道有没有人看、来了客人也不知道是哪条带来的。</div>
+      </div>
+    </div>
+    <div class="suited reveal"><span class="lbl">适合这些店 →</span><i>水果生鲜</i><i>调料干货</i><i>卤味熟食</i><i>鲜花绿植</i><i>五金建材</i><i>社区小店</i><i>烧烤夜宵</i><i>食品批发</i><i>日用百货</i></div>
+  </div>
+</section>
+<!-- ============ DAY ============ -->
+<section id="day">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="sec-head reveal">
+        <span class="eyebrow">跟着老周过一天</span>
+        <h2 class="sec-title">从开门到客人到店，一个台全接住。</h2>
+        <p class="sec-desc">点每一步，看它长什么样；点「手机 / 电脑」，同一套界面同步切换。</p>
+      </div>
+      <div class="device-toggle reveal" data-device-toggle><button type="button" data-device="m" class="on">手机</button><button type="button" data-device="d">电脑</button></div>
+    </div>
+    <div class="day-layout">
+      <div class="day-side reveal">
+        <div class="day-steps" id="daySteps" role="tablist" aria-label="老板的一天"></div>
+        <div class="day-detail">
+          <h3 id="dayTitle"></h3>
+          <p id="dayDesc"></p>
+          <ul id="dayBullets"></ul>
+          <div class="day-ctrl"><button type="button" id="dayPrev">← 上一步</button><button type="button" id="dayNext">下一步 →</button><a class="btn btn-sm btn-ink" id="dayLink" href="#" target="_blank" rel="noreferrer">去线上看 ↗</a><span class="dots" id="dayDots"></span></div>
+        </div>
+      </div>
+      <div class="day-stage reveal">
+        <div class="frame-stage">
+          <div class="phone only-m"><div class="screen"><img id="dayImgM" src="assets/p/home-m.jpg" alt="老板的一天：手机界面"></div></div>
+          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>wholesale.39.96.21.154.sslip.io:8787</span></div><img id="dayImgD" src="assets/p/home-d.jpg" alt="老板的一天：电脑界面"></div>
+        </div>
+        <div class="day-caption" id="dayCaption">演示店 · 新发地老周调料批发（样例数据，非真实经营结果）</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ APP GALLERY ============ -->
+<section id="app">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="sec-head reveal">
+        <span class="eyebrow">实机画面 · 自由点看</span>
+        <h2 class="sec-title">一个工作台，管生意；一个片场，管内容。</h2>
+        <p class="sec-desc">都是刚上线的 V11.21 真机截图（演示店）。点左边任意页面，切手机 / 电脑都是同一套内容同步适配。</p>
+      </div>
+      <div class="device-toggle reveal" data-device-toggle><button type="button" data-device="m" class="on">手机</button><button type="button" data-device="d">电脑</button></div>
+    </div>
+    <div class="gallery-layout">
+      <div class="gal-tabs reveal" id="galTabs" role="tablist" aria-label="实机画面"></div>
+      <div class="gal-stage reveal">
+        <div class="frame-stage">
+          <div class="phone only-m"><div class="screen"><img id="galImgM" src="assets/p/home-m.jpg" alt="实机画面：手机"></div></div>
+          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>wholesale.39.96.21.154.sslip.io:8787</span></div><img id="galImgD" src="assets/p/home-d.jpg" alt="实机画面：电脑"></div>
+        </div>
+        <div class="gal-info">
+          <div style="min-width:0;flex:1 1 280px"><h3 id="galTitle"></h3><p id="galDesc"></p><div class="gal-chips" id="galChips"></div></div>
+          <a class="btn btn-sm btn-ghost" id="galLink" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">去线上看 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="bento-card reveal"><div class="b-ico">收</div><h4>收款不覆盖历史</h4><p>「本次收到」累加进已收，微信/现金/转账逐笔留记录；旧订单没有逐笔方式的，还会单独兜底显示。</p></div>
+      <div class="bento-card reveal"><div class="b-ico">本</div><h4>成本补上，历史毛利跟着回填</h4><p>商品补录成本后，自动补全历史缺成本订单；改价后还能按当前成本一键重算，毛利不拍脑袋。</p></div>
+      <div class="bento-card reveal"><div class="b-ico">AI</div><h4>写操作先确认，不确认不改账</h4><p>经营助手帮你查账、催款、写口播；要记收款、改单、改价，先出确认卡，点「先不记」数据一点不变。</p></div>
+      <div class="bento-card reveal"><div class="b-ico">客</div><h4>询价有人跟，老客不撞号</h4><p>客户提交的询价进「客户与询价」；已匹配老客户的标出来，已转客户的不重复建，一键转为客户。</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ STUDIO ============ -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">片场 STUDIO · 真成片</span>
+      <h2 class="sec-title">不会写脚本、不会拍？把卖什么说清楚就行。</h2>
+      <p class="sec-desc">灵感按你的行业匹配（水果生鲜有开箱/切开/装袋/上秤，调料有拌料/闻香/看色…），产品、价格、称呼、店名都从你的店来；成片默认带 3 秒到店信息卡。</p>
+    </div>
+    <div class="studio-modes">
+      <div class="mode-card reveal">
+        <span class="m-tag">① 短剧带货 · 15 秒</span>
+        <h3>有人物、有冲突、有反转，最后自然带出你的货和店。</h3>
+        <p>顾客一进门就嫌贵/要买多/不信你——老板几句实在话把事儿说明白，产品在戏里自然出现，结尾认准门头到店。</p>
+        <ul><li>0–3 秒钩子开场，不拍走路空镜</li><li>产品特写 + 使用动作至少 2 次</li><li>结尾对口播店名 + 到店动作 + 真实价格</li><li>不把所选商品乱说成“最贵/最多”，不编规格</li></ul>
+      </div>
+      <div class="mode-card alt reveal">
+        <span class="m-tag">② 产品介绍 · 纯展示</span>
+        <h3>不演剧情：开箱、看细节、切开、上秤、装袋，让客人看清货。</h3>
+        <p>像老板/店员在档口用手机随手拍的：产品占画面主体，口播只讲真实卖点，不编功效、不喊绝对化广告词。</p>
+        <ul><li>产品+真实动作占画面 2/3 以上</li><li>按品类拍：水果切果、调料看色闻香、熟食切盘…</li><li>店名、产品、价格、到店口播三处一致</li><li>不用出镜也能拍（手部/产品+画外音）</li></ul>
+      </div>
+    </div>
+    <div class="flow-row reveal"><span>点灵感 / 说一句卖什么</span><i>→</i><span>选产品 / 卖点</span><i>→</i><span>先看剧本（免费）</span><i>→</i><span>满意再拍成视频</span><i>→</i><span>下载 / 发布包 / 到店回填</span></div>
+    <div class="works-grid">
+      <div class="work-card reveal">
+        <div class="video-note"><span><b>短剧示例</b> · 演示店真实生成</span><span>约 15 秒 · 带声音</span></div>
+        <div class="work-media video"><video controls playsinline preload="metadata" poster="assets/p/poster.jpg" src="assets/p/sample-drama.mp4"></video></div>
+        <div class="work-body">
+          <h3>短剧带货：有剧情，也把货卖明白</h3>
+          <p>「你家怎么比别家贵？」——顾客一句质疑，老板不争不吵，切开、尝一口、算明白；产品自然出现，最后认准门头到店。</p>
+          <div class="work-tags"><i>钩子开场</i><i>冲突/反转</i><i>产品特写</i><i>店名+到店口播</i></div>
+          <div class="work-meta">演示店《新发地老周调料批发》样例视频，非真实经营结果；成片效果受产品/门店/视频生成影响，以实际生成为准。</div>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="video-note"><span><b>产品介绍示例</b> · 演示店成片截帧</span><span>开箱 → 细节 → 到店</span></div>
+        <div class="work-media"><div class="frames">
+          <button type="button" class="frame" data-lightbox="assets/p/prod-frame-1.jpg" data-cap="产品介绍 · 镜头1：门头与货堆开场"><img src="assets/p/prod-frame-1.jpg" alt="产品介绍镜头1"><em>镜头 1 · 开场</em></button>
+          <button type="button" class="frame" data-lightbox="assets/p/prod-frame-2.jpg" data-cap="产品介绍 · 镜头2：拿起产品看细节"><img src="assets/p/prod-frame-2.jpg" alt="产品介绍镜头2"><em>镜头 2 · 细节</em></button>
+          <button type="button" class="frame" data-lightbox="assets/p/prod-frame-3.jpg" data-cap="产品介绍 · 镜头3：产品展示与到店"><img src="assets/p/prod-frame-3.jpg" alt="产品介绍镜头3"><em>镜头 3 · 到店</em></button>
+        </div></div>
+        <div class="work-body">
+          <h3>产品介绍：不演剧情，让货自己说话</h3>
+          <p>干净的三拍：产品亮相 → 细节/使用 → 店名与到店口播。不吵架、不抓马、不喊广告词，像老板随手拍给你看。</p>
+          <div class="work-tags"><i>产品占主体</i><i>真实场景/自然光</i><i>品类真实动作</i><i>不编功效</li></div>
+          <div class="work-meta">演示店样例截帧；点图片可放大看。实际成片以你的商品、门店与所选档位为准。</div>
+        </div>
+      </div>
+    </div>
+    <div class="studio-note reveal"><b>小细节：</b>V11.21 起，新成片不再叠加产品自己的角标水印；短剧和产品介绍各有自己的片尾/发布包话术（短剧说“看短剧来的”，产品介绍说“看产品视频来的”），不再互相串。资料不全/没选具体产品时，系统会直接提示补全，不会生成一条跟你店无关的通用段子。</div>
+  </div>
+</section>
+<!-- ============ CUSTOMER PAGE ============ -->
+<section id="customer">
+  <div class="wrap">
+    <div class="cust-layout">
+      <div class="cust-stage reveal">
+        <div class="cust-tabs" id="custTabs" role="tablist" aria-label="客户商品展示页"></div>
+        <div class="phone"><div class="screen"><img id="custImg" src="assets/p/buyer-top.jpg" alt="客户商品展示页"></div></div>
+        <div class="cust-cap" id="custCap"></div>
+      </div>
+      <div class="cust-copy reveal">
+        <span class="eyebrow">发给客户的商品展示页</span>
+        <h2>不用小程序，发个链接或二维码，客户就能看货、问价。</h2>
+        <p>在「客户商品展示页」复制链接、保存二维码，或者用「复制转发素材」一键带上商品、价格、起订、地址电话，直接发微信/群/朋友圈。客户不用下载、不用注册、不用登录，点开就能看。</p>
+        <ul class="checks">
+          <li>看全部在售商品：实物图、价格/单位、起订量、参考库存</li>
+          <li>点商品看详情：大图、规格属性、描述，直接询价/订货</li>
+          <li>一键打电话、提交采购询价（称呼/电话/需求）</li>
+          <li>询价进「客户与询价」，不自动生成订单、不乱改账</li>
+          <li>给老客户专属转发链接，谁带来的询价记到谁名下</li>
+          <li>公开版带搜索 + 二批/代理申请，适合招下游</li>
+        </ul>
+        <div class="note-box"><b>说清楚它是什么：</b>它是一个手机网页（H5）——商品展示 + 询价 + 电话，不是小程序、不用安装；也还不是在线商城（不能在线付款/下单/发货跟踪），成交在线下或微信里完成。</div>
+        <div class="cust-cta"><a class="btn btn-primary" href="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice" target="_blank" rel="noreferrer">打开演示店买家页 ↗</a><a class="btn btn-ghost" href="http://wholesale.39.96.21.154.sslip.io:8787/catalog/xinfadi-spice" target="_blank" rel="noreferrer">看公开版（带搜索/招代理）↗</a><button type="button" class="btn btn-soft" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice">复制买家页链接</button></div>
+        <div class="demo-link">你的店铺链接形如：<code>http://wholesale.39.96.21.154.sslip.io:8787/s/你的店铺短码</code>（在商家端「客户商品展示页」里直接复制/保存二维码发给客户）</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ CALC ============ -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">算账试算 · 亲手点一下</span>
+      <h2 class="sec-title">再收一笔，账会不会乱？你自己试。</h2>
+      <p class="sec-desc">很多老板怕软件把账算错。这里可以改数字试：订单合计、之前已收、这次再收多少；下面会直接告诉你改后已收/未收，历史收款一笔不少。</p>
+    </div>
+    <div class="calc-layout">
+      <div class="calc-card reveal">
+        <h3>订单收款试算</h3>
+        <p class="sub">像真老板记收款一样：填「本次收到」，已收累加，未收自动减；不覆盖以前收的。</p>
+        <div class="calc-row">
+          <div class="calc-field"><label for="cTotal">订单合计</label><div class="inp"><span>¥</span><input id="cTotal" type="number" inputmode="decimal" min="0" step="0.01" value="200"></div></div>
+          <div class="calc-field"><label for="cPaid">之前已收</label><div class="inp"><span>¥</span><input id="cPaid" type="number" inputmode="decimal" min="0" step="0.01" value="60"></div></div>
+          <div class="calc-field"><label for="cNow">本次再收</label><div class="inp"><span>¥</span><input id="cNow" type="number" inputmode="decimal" min="0" step="0.01" value="10"></div></div>
+        </div>
+        <div class="calc-quick"><span>本次收：</span><button type="button" data-add="10">+10</button><button type="button" data-add="20">+20</button><button type="button" data-add="50">+50</button><button type="button" id="calcReset">重置</button></div>
+        <div class="calc-result"><div class="paid"><small>改后已收</small><b id="cPaidOut">¥70.00</b></div><div class="out"><small>改后未收</small><b id="cOut">¥130.00</b></div></div>
+        <div class="calc-warn" id="cWarn">本次收款超过还没收的金额了，真记账时会提示核对，不会让你多收。</div>
+        <div class="calc-bar"><i id="cBar" style="width:35%"></i></div>
+        <div class="calc-ledger">
+          <div class="lr muted"><span><i></i>更早的历史收款（旧订单没有逐笔留方式）</span><b>+¥50.00</b></div>
+          <div class="lr"><span><i></i>微信 · 上一笔</span><b>+¥10.00</b></div>
+          <div class="lr now"><span><i></i>本次再收 <em id="cMethod" style="font-style:normal">（现金/微信）</em></span><b id="cNowRow">+¥10.00</b></div>
+          <div class="lr muted"><span>收款方式一笔一笔留着，随时能查</span><b>共 <span id="cCount">3</span> 笔</b></div>
+        </div>
+      </div>
+      <div class="calc-side reveal">
+        <h3>为什么敢把账交给它？</h3>
+        <p>不是“差不多”，是每一笔都对得上。这些不是嘴上说，是自动测试和真实操作里验过的。</p>
+        <ul class="trust-list">
+          <li><span class="n">1</span><div><b>本次收到 = 累加，不是覆盖</b><small>订单 200 已收 60，再收 10 → 已收 70、未收 130；再收 20 → 90 / 110。</small></div></li>
+          <li><span class="n">2</span><div><b>每次收款方式逐笔留</b><small>微信、支付宝、现金、银行转账，谁在什么时候收的都有记录；旧款单独兜底。</small></div></li>
+          <li><span class="n">3</span><div><b>首页 / 订单 / 算账 / 接口，四处对得上</b><small>销售、成本、毛利、净利、应收、未收笔数一套数；作废不计、恢复再计。</small></div></li>
+          <li><span class="n">4</span><div><b>补成本自动回填，重算不乱来</b><small>给商品补上成本，历史缺成本订单自动回填毛利；改价后可一键按当前成本重算。</small></div></li>
+          <li><span class="n">5</span><div><b>口径写明白，不玩模糊</b><small>销售额=商品金额−优惠+运费；毛利=销售额−成本；净利=毛利−经营支出（只扣已记支出，标“估算”）。</small></div></li>
+        </ul>
+        <div class="fine">左边是演示试算，不会写入任何数据；真记账时每次保存都会更新流水，订单详情能查收款记录。</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">你可能想问</span><h2 class="sec-title">先把丑话说前面。</h2><p class="sec-desc">能做什么、暂时不能做什么、怎么收费，都摊开讲；能接受再一起跑。</p></div>
+    <div class="faq">
+      <details class="reveal" open><summary>客户看商品页、用你这套东西，要下载 App 或小程序吗？</summary><div class="a">不用。老板自己在手机/电脑浏览器里用；客户点链接或扫二维码就在微信里打开商品页，不用下载、不用注册、不用登录，也不是小程序。</div></details>
+      <details class="reveal"><summary>客户能在上面直接下单付款吗？</summary><div class="a">暂时不能。现在客户页做的是「展示 + 询价 + 打电话」：客户能看价格、起订、参考库存，留采购需求，你收到后在「客户与询价」里跟进，成交在线下或微信里完成。没有购物车/在线支付/物流；如果以后需要在线下单收款，可以再单独加。</div></details>
+      <details class="reveal"><summary>我不会写脚本、不会拍视频，能出片吗？</summary><div class="a">能。片场把灵感模板分好品类，你选一个顺眼的、选一个店里产品、想说啥就补一句；可以先「先看剧本（免费）」，满意再拍成 15 秒视频。产品介绍模式只拍产品/手部+口播，不用老板出镜。成片是演示店真实生成的，实际效果会受你的商品图、门头照、所选档位影响。</div></details>
+      <details class="reveal"><summary>AI 会不会乱改我的账？</summary><div class="a">不会先斩后奏。经营助手查数/写口播是只读；要记收款、改单、改价、处理询价这类写操作，会先弹确认卡，点「确认，记上」才写入；点「先不记」数据完全不变。算账/订单/收款是传统程序逻辑，不靠 AI 拍脑袋。</div></details>
+      <details class="reveal"><summary>我的客户、价格、成本数据安全吗？</summary><div class="a">每个商户数据隔离，别的店看不到你的订单/客户/商品/作品；对客页只展示商品名、图片、价格、起订、参考库存、店铺介绍和联系方式，不显示成本、利润、内部备注；客户提交的询价只有你这个商家能看到，不公开展示。</div></details>
+      <details class="reveal"><summary>现在多少钱？怎么开始？</summary><div class="a">现阶段先试用/小范围试点，先把你的店开起来、拍两条视频发出去、跑出询价/到店回填，再谈合适的合作方式与费用。你可以先把店名、一个主推货和几张图给我，现场用你的店试跑一遍。</div></details>
+    </div>
+  </div>
+</section>
+<!-- ============ START ============ -->
+<section id="start">
+  <div class="wrap">
+    <div class="start reveal">
+      <div class="start-grid">
+        <div>
+          <span class="eyebrow">今晚就能开始</span>
+          <h2>先跑起来，再谈别的。</h2>
+          <p class="lead">不用先买软件、不用先签合同。给我你的店名和一个主推货，10 分钟把店开好，当场拍两条（1 条短剧 + 1 条产品介绍）；发出去，一周看有没有询价、有没有客人说是看视频来的。有效果，再谈长期合作。</p>
+          <div class="pilot-steps">
+            <div class="pilot"><b><i>1</i>10 分钟开好店</b><span>店名/地址/电话、一个主推货、价格起订，传两张实拍图；录几笔今天的单。</span></div>
+            <div class="pilot"><b><i>2</i>当场拍 2 条</b><span>一条短剧、一条产品介绍；先看剧本满意再拍；下载后照着发布包发抖音/朋友圈。</span></div>
+            <div class="pilot"><b><i>3</i>一周看回音</b><span>客户看商品页留询价；到店/问价/成交回填，看看哪条真带来人。</span></div>
+          </div>
+          <div class="start-tags"><i>先免费/小范围试点</i><i>不承诺“保证带客”</i><i>跑出效果再谈费用</i><i>老板自己手机就能用</i></div>
+        </div>
+        <div class="start-side">
+          <h3>扫码打开线上版</h3>
+          <p>微信扫一扫，直接进线上真机；或用手机浏览器打开链接。</p>
+          <div class="qr-row"><div class="qr-box"><img src="assets/p/qr.png" alt="线上真机二维码"></div><div class="qr-txt"><b>批发生意助手 V11.21</b>打开即用，不用下载<br>演示店账号见下方</div></div>
+          <div class="start-links">
+            <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer"><span>线上真机<small>wholesale.39.96.21.154.sslip.io:8787</small></span><span class="go">打开 ↗</span></a>
+            <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice" target="_blank" rel="noreferrer"><span>演示店买家页<small>客户看到的商品展示 + 询价页</small></span><span class="go">打开 ↗</span></a>
+            <button type="button" class="start-link" data-open="qr" style="width:100%;text-align:left"><span>再扫一次二维码<small>可保存到相册发给客户/同事</small></span><span class="go">查看 ↗</span></button>
+          </div>
+          <div class="demo-cred"><b>演示店体验账号：</b>demo_spice / demo1234（样例数据，只读；线上真机登录页可直接登）</div>
+          <p class="fine">本页是产品演示作品集；演示店数据为样例，非真实经营结果；成片示例来自演示店。真实门店的价格、库存、效果以你的店实际为准。</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer><div class="wrap foot-in">
-  <div><div class="foot-brand"><span class="mark">批</span><div><b>批发生意助手 · 项目总览 × 最新 App</b><small>V11.21 · 2026-12-20 · 单文件离线版</small></div></div><div class="foot-note" style="margin-top:10px"><b>本文件为单文件离线交付（线上同款：/project.html）：</b>界面截图来自 V11.11 最新线上构建（已同步重拍）；模板封面、样例视频、二维码均已内嵌，无外部请求。交互演示为离线回放，不连接后端、不调用 AI、不产生费用。数据为演示样例，截至 2026-12-19。</div></div>
-  <div class="foot-links"><a href="#top">回到顶部 ↑</a><a href="#app">最新 App</a><a href="#studio-demo">片场试玩</a><a href="#qr">扫码体验</a></div>
-</div></footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图"><button type="button" class="lb-close" id="lbClose" aria-label="关闭">×</button><button type="button" class="lb-btn prev" id="lbPrev" aria-label="上一张">‹</button><img class="lb-img" id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div><button type="button" class="lb-btn next" id="lbNext" aria-label="下一张">›</button></div>
-<div class="copybox" id="copybox" role="dialog" aria-modal="true" aria-label="复制内容"><div class="cb-card"><b id="cbTitle">复制内容</b><textarea id="cbText" readonly></textarea><div class="cb-row"><button type="button" class="btn ghost mini" id="cbClose">关闭</button><button type="button" class="btn orange mini" id="cbPick">全选，复制</button></div><p>自动复制没成功：已帮你选中文字，按 Ctrl / ⌘ + C（手机长按）复制即可。</p></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><span class="logo">批</span><b>批发生意助手</b></div><div class="foot-copy">给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：把账算清，把货拍成能发的视频，把客人到店记得住。</div></div>
+      <div class="foot-links"><a href="#day">老板的一天</a><a href="#app">实机画面</a><a href="#studio">片场成片</a><a href="#customer">发给客户</a><a href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a></div>
+    </div>
+    <div class="foot-note">V11.21 · 交互式作品集（手机 / 电脑同步，可点看实机画面、试算、看视频与买家页）。演示店数据与成片仅作功能展示，非真实经营结果；不承诺“保证获客/保证到店”。本页除明确的线上真机/演示店链接外，不写入任何真实数据。</div>
+  </div>
+</footer>
+<!-- modals -->
+<div class="modal-mask" id="qrModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-label="扫码打开线上版"><div class="modal-head"><b>扫码打开线上版</b><button type="button" data-close="qrModal" aria-label="关闭">×</button></div><div class="qr-big"><img src="assets/p/qr.png" alt="线上真机二维码"></div><p class="m-txt">微信扫一扫，直接打开「批发生意助手」线上真机。<br>演示店体验账号：demo_spice / demo1234</p><div class="m-links"><a class="primary" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a><button type="button" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/">复制线上链接</button></div></div></div>
+<div class="modal-mask" id="lightbox" aria-hidden="true"><div class="modal-box wide" role="dialog" aria-modal="true" aria-label="查看大图"><div class="modal-head"><b id="lbTitle">图片预览</b><button type="button" data-close="lightbox" aria-label="关闭">×</button></div><img id="lbImg" src="assets/p/poster.jpg" alt=""><div class="lightbox-cap" id="lbCap"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
 (function(){
-'use strict';
-var IMG = {"home-light":"assets/home-light.jpg","home-dark":"assets/home-dark.jpg","ops-light":"assets/ops-light.jpg","ops-dark":"assets/ops-dark.jpg","assistant-light":"assets/assistant-light.jpg","assistant-dark":"assets/assistant-dark.jpg","orders-light":"assets/orders-light.jpg","orders-dark":"assets/orders-dark.jpg","me-light":"assets/me-light.jpg","me-dark":"assets/me-dark.jpg","ledger-light":"assets/ledger-light.jpg","ledger-dark":"assets/ledger-dark.jpg","customers-light":"assets/customers-light.jpg","customers-dark":"assets/customers-dark.jpg","products-light":"assets/products-light.jpg","products-dark":"assets/products-dark.jpg","works-light":"assets/works-light.jpg","works-dark":"assets/works-dark.jpg","studio-light":"assets/studio-light.jpg","studio-dark":"assets/studio-dark.jpg","settings-light":"assets/settings-light.jpg","settings-dark":"assets/settings-dark.jpg","shortdrama-light":"assets/shortdrama-light.jpg","shortdrama-dark":"assets/shortdrama-dark.jpg","shortdrama-product-light":"assets/shortdrama-product-light.jpg","shortdrama-product-dark":"assets/shortdrama-product-dark.jpg","before-home":"assets/before-home.jpg","before-ops":"assets/before-ops.jpg","before-assistant":"assets/before-assistant.jpg","before-orders":"assets/before-orders.jpg","before-products":"assets/before-products.jpg","before-works":"assets/before-works.jpg","before-studio":"assets/before-studio.jpg","cover-d1":"assets/cover-d1.jpg","cover-d2":"assets/cover-d2.jpg","cover-d3":"assets/cover-d3.jpg","cover-d4":"assets/cover-d4.jpg","cover-p1":"assets/cover-p1.jpg","cover-p2":"assets/cover-p2.jpg","cover-p3":"assets/cover-p3.jpg","cover-p4":"assets/cover-p4.jpg","poster":"assets/poster.jpg","prod-frame-1":"assets/prod-frame-1.jpg","prod-frame-2":"assets/prod-frame-2.jpg","prod-frame-3":"assets/prod-frame-3.jpg","qr":"assets/qr.png"};
-var VIDEO = 'assets/sample-drama.mp4';
-var SD = {"drama":[{"title":"嘴上说不要，手却很诚实","titles":["嘴上说不要，闻完拿两份","老板没追，只递了一小把","转身要走的老客，被一把花椒拉回来"],"logline":"嘴上说着“太贵了不要”，转身走出两步，被一小把花椒的香气拉回来，直接拿了两份。","cta":"认准门头“新发地老周调料批发”，到店先闻再拿。","hashtags":["#新发地老周调料批发","#四川汉源花椒","#调料批发","#市井生活","#反转短剧"],"dialogue":[{"speaker":"老陈","text":"太贵了，不要了！"},{"speaker":"老周","text":"别急，先闻闻这四川汉源花椒 一级。"},{"speaker":"老陈","text":"……给我拿两份。"},{"speaker":"老周","text":"认准门头，新发地老周调料批发，到店来闻再拿。"}],"beats":[{"time":"0-3s","label":"钩子"},{"time":"3-10s","label":"冲突/反转"},{"time":"10-15s","label":"产品/行动"}],"ending":"","isProduct":false},{"title":"摔袋子的人","titles":["《摔袋子的人》","一袋花椒摔上柜台，老周只让他闻"],"logline":"西装男陈默将一袋花椒摔在柜台上质问老周，老周不慌不辩抓了一把四川汉源花椒一级让他闻，陈默闻完愣住却仍不肯松口。","cta":"闻。到店认准新发地老周调料批发，别以为闻一下就完了。","hashtags":["#一撮麻","#新发地老周调料批发","#四川汉源花椒一级","#短剧"],"dialogue":[{"speaker":"陈默","text":"你家货不行！"},{"speaker":"老周","text":"哪个货不行？"},{"speaker":"陈默","text":"我师父住院了就馋这一口，你这四川汉源花椒一级，麻得不对！"},{"speaker":"老周","text":"闻。到店认准新发地老周调料批发，别以为闻一下就完了。"}],"beats":[{"time":"0-3s","label":"钩子"},{"time":"3-10s","label":"冲突/转折"},{"time":"10-15s","label":"反转/落点/钩子"}],"ending":"陈默把手缩回去，硬邦邦一句：“别以为闻一下就完了。”","isProduct":false}],"product":[{"title":"汉源花椒一级，45一斤，撒清水碗里给你看","titles":["汉源花椒一级，45一斤，撒清水碗里看","抓一把汉源花椒，摊开捻一捻闻一下","饭店火锅店常用的汉源花椒，老周给你抓一把"],"logline":"老周在调料店里抓一把汉源花椒一级，摊开、捻、闻、撒进清水碗，用大白话说麻味足、饭店火锅店常用，45一斤。","cta":"新发地老周调料批发，到店看货。","hashtags":["#汉源花椒","#调料批发","#新发地老周调料批发","#门店实拍","#花椒"],"dialogue":[{"speaker":"老周","text":"这是四川汉源花椒，一级的。"},{"speaker":"老周","text":"麻味足，饭店火锅店常用。"},{"speaker":"老周","text":"45一斤，抓一小把撒清水碗里看。"},{"speaker":"老周","text":"新发地老周调料批发，到店看货。"}],"beats":[],"ending":"","isProduct":true},{"title":"汉源花椒一级，抓一把摊开给你看","titles":["汉源花椒一级，抓一把摊开给你看","45一斤的汉源花椒，捻一捻闻一闻","花椒撒进清水碗，老周现场给你看"],"logline":"老周在调料店里抓一把汉源花椒摊开看颗粒、捻一捻闻一闻，抓一小把放进清水碗里，说麻味足、饭店火锅店常用，45一斤，最后报店名邀到店。","cta":"来新发地老周调料批发看货","hashtags":["#新发地老周调料批发","#汉源花椒","#花椒","#调料批发","#门店实拍"],"dialogue":[{"speaker":"老周","text":"这是四川汉源花椒，一级的。"},{"speaker":"老周","text":"你抓一把摊开看，颗粒就这个样子。"},{"speaker":"老周","text":"捻一捻闻一闻，麻味足，饭店火锅店常用。"},{"speaker":"老周","text":"四十五一斤，来新发地老周调料批发看货。"}],"beats":[],"ending":"","isProduct":true},{"title":"别急着开袋·先看这一捻","titles":["别急着开袋，先看这一捻","花椒好不好，捻开闻一下","颗颗挑过的花椒，泡水看汤色"],"logline":"老板老周用捻、闻、泡三个动作，把一袋红亮花椒的真实品相摆到镜头前，最后报出店名和到店方式。","cta":"到新发地老周调料批发，认门头看货再拿","hashtags":["#四川汉源花椒","#新发地老周调料批发","#花椒怎么挑","#调料批发"],"dialogue":[{"speaker":"老周","text":"别急着开袋，先看颗粒。"},{"speaker":"老周","text":"捻开闻一下，麻香冲不冲？"},{"speaker":"老周","text":"颗颗挑过，麻味正，这四川汉源花椒 一级。"},{"speaker":"老周","text":"来新发地老周调料批发，认门头看货再拿。"}],"beats":[{"time":"0-3s","label":"钩子"},{"time":"3-10s","label":"卖点/细节"},{"time":"10-15s","label":"产品/行动"}],"ending":"","isProduct":true}]};
-var NL = String.fromCharCode(10);
-
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-var toastTimer = null;
-function toast(msg){ var t = $('toast'); if(!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
-
-/* ---------- 图片注入 ---------- */
-Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function(el){ var k = el.getAttribute('data-img'); if(IMG[k]) el.src = IMG[k]; });
-
-/* ---------- 主题：浅色 / 跟随系统 / 深色 ---------- */
-var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-var themeMode = 'light';
-try { var saved = localStorage.getItem('onepager_theme'); if(saved === 'light' || saved === 'dark' || saved === 'system') themeMode = saved; } catch(e){}
-function resolved(){ return themeMode === 'system' ? (mq && mq.matches ? 'dark' : 'light') : themeMode; }
-function syncThemeButtons(){
-  Array.prototype.forEach.call(document.querySelectorAll('#themePick button, #showTheme button'), function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === themeMode); });
-}
-var galleryTheme = 'light';
-function setTheme(m){ themeMode = m; try { localStorage.setItem('onepager_theme', m); } catch(e){} galleryTheme = resolved(); syncThemeButtons(); document.documentElement.setAttribute('data-theme', resolved()); renderPhone(); renderGallery(); }
-$('themePick').addEventListener('click', function(e){ var b = e.target.closest('button[data-mode]'); if(b) setTheme(b.getAttribute('data-mode')); });
-$('showTheme').addEventListener('click', function(e){ var b = e.target.closest('button[data-mode]'); if(b) setTheme(b.getAttribute('data-mode')); });
-if(mq) {
-  var onMq = function(){ if(themeMode === 'system'){ galleryTheme = resolved(); syncThemeButtons(); document.documentElement.setAttribute('data-theme', resolved()); renderPhone(); renderGallery(); } };
-  if(mq.addEventListener) mq.addEventListener('change', onMq); else if(mq.addListener) mq.addListener(onMq);
-}
-
-/* ---------- 最新 App 预览 ---------- */
-var PAGES = [
-  { k:'home', n:'首页', s:'今日数据 · 待办 · 入口', tip:'V11.21 去掉了横幅与空状态的小字说明：今天有单看数据、没单看「今天还没开单」；常用功能与「今天先做」只留必要标题。' },
-  { k:'ops', n:'内容', s:'内容工具箱 · 内容计划', tip:'V11.11 起「拍抖音」改名「内容」：写脚本、找灵感、做海报、发布复盘都在这；要直接出 15 秒成片去「片场」。' },
-  { k:'assistant', n:'助手', s:'说人话查数记单', tip:'经营助手：查数、记单、写脚本；改数据前先弹确认单。底部可语音 / 传订单截图。' },
-  { k:'orders', n:'订单', s:'录入 · 识图 · 导入', tip:'录入订单、识图录单、导入表格；金额与成本自动算；顶部可切今天 / 近 7 天 / 全部。' },
-  { k:'me', n:'我的', s:'外观 · 大字模式 · 常用服务', tip:'V11.21 新增「大字模式」：点一下开关，手机端整体放大 16%、字更清楚；刷新后仍记得。外观浅色/深色照旧可直接点。' },
-  { k:'shortdrama', n:'短剧片场', s:'两种模式 · 模板 · 作品', tip:'V11.21 更清爽：去掉输入框话筒/键盘话筒；灵感卡只留标题与品类艺术封面；弹层只保留必要选项，主按钮仍是「先看剧本（免费）」。' },
-  { k:'ledger', n:'算账', s:'日报 · 利润 · 诊断', tip:'销售额、毛利、净利、支出；「今天先盯这 3 件事」直接告诉你先收钱、补成本还是先开单。' },
-  { k:'customers', n:'客户', s:'询价跟进 · 催收', tip:'询价线索跟进、转客户、标记完成；欠款提醒与催收话术。' },
-  { k:'products', n:'商品', s:'上下架 · 展示页', tip:'商品管理、价格 / 成本 / 库存；客户展示页与写抖音口播。' },
-  { k:'works', n:'作品', s:'短剧 · 内容 · 复盘', tip:'短剧与内容作品统一收口；发布记录与复盘入口。' },
-  { k:'studio', n:'模板工坊', s:'模板生成 · 小字精简', tip:'V11.11 起「内容工坊」改名「模板工坊」；微信内不能录模板预览片，已改成引导去「片场 STUDIO」出成片。' },
-  { k:'settings', n:'设置', s:'店铺资料 · 外观', tip:'店铺资料、外观、知识库、员工管理；说明性小字已收起。' }
-];
-var curPage = 'home', sdMode = 'drama';
-function pageSrc(k){
-  var r = resolved();
-  if(k === 'shortdrama' && sdMode === 'product') return IMG['shortdrama-product-' + r];
-  return IMG[k + '-' + r];
-}
-function renderPhone(){
-  var pg = null; for(var i=0;i<PAGES.length;i++){ if(PAGES[i].k === curPage) pg = PAGES[i]; }
-  if(!pg) pg = PAGES[0];
-  $('phoneImg').src = pageSrc(curPage);
-  $('curPageLabel').textContent = pg.n + (curPage === 'shortdrama' ? (sdMode === 'product' ? ' · 产品介绍' : ' · 短剧') : '');
-  $('pageTip').innerHTML = '<b>' + esc(pg.n) + '</b>　' + esc(pg.tip);
-  var chips = $('pageChips').querySelectorAll('button'); Array.prototype.forEach.call(chips, function(b){ b.classList.toggle('on', b.getAttribute('data-page') === curPage); });
-  $('hotBanner').style.display = (curPage === 'home' || curPage === 'ops') ? 'block' : 'none';
-  $('hotMe').style.display = curPage === 'me' ? 'grid' : 'none';
-  $('hotSd').style.display = curPage === 'shortdrama' ? 'grid' : 'none';
-  $('sdModeBlock').style.display = curPage === 'shortdrama' ? 'block' : 'none';
-  var sdbtns = $('showSdMode').querySelectorAll('button'); Array.prototype.forEach.call(sdbtns, function(b){ b.classList.toggle('on', b.getAttribute('data-sdmode') === sdMode); });
-}
-$('pageChips').innerHTML = PAGES.map(function(p){ return '<button type="button" data-page="' + p.k + '">' + esc(p.n) + '</button>'; }).join('');
-$('pageChips').addEventListener('click', function(e){ var b = e.target.closest('button[data-page]'); if(!b) return; curPage = b.getAttribute('data-page'); renderPhone(); });
-$('hotNav').addEventListener('click', function(e){ var b = e.target.closest('button[data-page]'); if(!b) return; curPage = b.getAttribute('data-page'); renderPhone(); });
-$('hotBanner').addEventListener('click', function(){ curPage = 'shortdrama'; renderPhone(); });
-$('hotMe').addEventListener('click', function(e){ var b = e.target.closest('button[data-mode]'); if(!b) return; setTheme(b.getAttribute('data-mode')); });
-$('hotSd').addEventListener('click', function(e){ var b = e.target.closest('button[data-sdmode]'); if(!b) return; sdMode = b.getAttribute('data-sdmode'); renderPhone(); });
-$('showSdMode').addEventListener('click', function(e){ var b = e.target.closest('button[data-sdmode]'); if(!b) return; sdMode = b.getAttribute('data-sdmode'); renderPhone(); });
-
-/* ---------- 全 App 界面墙 + 灯箱 ---------- */
-var galGrid = $('galGrid');
-function renderGallery(){
-  galGrid.innerHTML = PAGES.map(function(p, i){ return '<button type="button" class="shot" data-i="' + i + '" aria-label="放大查看：' + esc(p.n) + '"><img loading="lazy" alt="' + esc(p.n) + '" src="' + IMG[p.k + '-' + galleryTheme] + '"><div class="cap"><b>' + esc(p.n) + '</b><small>' + esc(p.s) + '</small></div></button>'; }).join('');
-  $('galHint').textContent = '当前：' + (galleryTheme === 'dark' ? '深色' : '浅色') + ' · 12 个页面 · 点击放大';
-  Array.prototype.forEach.call($('galTheme').querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-g') === galleryTheme); });
-  var gl = $('galTheme'); var btn = gl.querySelector('button[data-g="' + galleryTheme + '"]'); if(btn) btn.classList.add('on');
-}
-$('galTheme').addEventListener('click', function(e){ var b = e.target.closest('button[data-g]'); if(!b) return; galleryTheme = b.getAttribute('data-g'); renderGallery(); });
-var lbIndex = -1;
-function openLB(i){ lbIndex = (i + PAGES.length) % PAGES.length; var p = PAGES[lbIndex]; $('lbImg').src = IMG[p.k + '-' + galleryTheme]; $('lbCap').textContent = p.n + ' · V11.21 ' + (galleryTheme === 'dark' ? '深色' : '浅色') + '（390×844 微信 UA 模拟）'; $('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeLB(){ $('lightbox').classList.remove('open'); document.body.style.overflow = ''; lbIndex = -1; }
-galGrid.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; openLB(parseInt(b.getAttribute('data-i'), 10)); });
-$('lbClose').addEventListener('click', closeLB);
-$('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); openLB(lbIndex - 1); });
-$('lbNext').addEventListener('click', function(e){ e.stopPropagation(); openLB(lbIndex + 1); });
-$('lightbox').addEventListener('click', function(e){ if(e.target === $('lightbox')) closeLB(); });
-document.addEventListener('keydown', function(e){ if($('lightbox').classList.contains('open')){ if(e.key === 'Escape') closeLB(); else if(e.key === 'ArrowLeft') openLB(lbIndex - 1); else if(e.key === 'ArrowRight') openLB(lbIndex + 1); } });
-
-/* ---------- 改版前后 ---------- */
-var BA = [
-  { k:'home', t:'首页', d:'灰底 / 蓝标 / 彩色宫格 + 满屏小字 → 黑橙创作卡 + 白卡 + 暖橙图标；问候、说明、待办原因全部收起' },
-  { k:'ops', t:'内容', d:'黑卡 + 彩色图标 + 每行描述 → 黑橙主卡 + 统一暖橙图标；每行只剩标题与箭头' },
-  { k:'assistant', t:'经营助手', d:'蓝色新对话 / 蓝色 send / 彩色图标 → 墨黑「新对话」、橙色 send、暖橙图标；去副标题、时间戳与说明' },
-  { k:'orders', t:'订单', d:'蓝色主按钮 / 蓝色头像 / 灰底分段 → 橙色录入按钮、墨黑分段、暖橙头像、白卡；去副标题与条数小字' },
-  { k:'products', t:'商品中心', d:'蓝色新增 / 蓝色在售 / 灰底 → 橙色新增、墨黑分段、白卡；页面说明收起' },
-  { k:'studio', t:'模板工坊', d:'蓝色选中 / 紫绿渐变占位 / 紫链 → 墨黑分段、暖橙描边选模板、橙色生成按钮；小字说明收起' }
-];
-$('baGrid').innerHTML = BA.map(function(x){ return '<div class="ba-card"><div class="ba-title"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></div><div class="ba-imgs"><figure><img loading="lazy" src="' + IMG['before-' + x.k] + '" alt="改版前"><figcaption>改版前</figcaption></figure><figure><img loading="lazy" src="' + IMG[x.k + '-light'] + '" alt="V11 改版后"><figcaption>V11 · 片场风</figcaption></figure></div></div>'; }).join('');
-
-/* ---------- 片场试玩（离线回放） ---------- */
-var STORE = '新发地老周调料批发';
-var D_T = [ {id:'d1',name:'反转短剧',v:0}, {id:'d2',name:'误会来客',v:1}, {id:'d3',name:'嫌贵回头客',v:0}, {id:'d4',name:'砍价大战',v:1} ];
-var P_T = [ {id:'p1',name:'抓一把看货',v:1}, {id:'p2',name:'泡水看真章',v:0}, {id:'p3',name:'到货实拍',v:2}, {id:'p4',name:'上手捻一捻',v:1} ];
-var PRODUCTS = ['新疆孜然粒','二荆条干辣椒','桂皮 烟桂','广西八角 大红','四川汉源花椒 一级','先不指定'];
-var st = { mode:'drama', tpl:0, prod:4, variant:0, stage:'idle' };
-var rail = $('demoRail'), prodWrap = $('demoProducts'), stageEl = $('demoStage'), demoNote = $('demoNote'), productLabel = $('demoProductLabel');
-var curKit = null, curScript = null;
-function templates(){ return st.mode === 'drama' ? D_T : P_T; }
-function variants(){ return st.mode === 'drama' ? SD.drama : SD.product; }
-function renderRail(){
-  rail.innerHTML = templates().map(function(t, i){
-    return '<button type="button" class="tpl' + (i === st.tpl ? ' on' : '') + '" data-i="' + i + '"><img src="' + IMG['cover-' + t.id] + '" alt=""><span class="tbadge">' + (st.mode === 'drama' ? '短剧' : '产品') + ' · 15s</span><span class="tt"><b>' + esc(t.name) + '</b></span></button>';
-  }).join('');
-}
-function renderProducts(){
-  prodWrap.innerHTML = PRODUCTS.map(function(n, i){ return '<button type="button" data-i="' + i + '"' + (i === st.prod ? ' class="on"' : '') + '>' + esc(n) + '</button>'; }).join('');
-  productLabel.innerHTML = (st.mode === 'drama' ? '2 · 这集带什么货？' : '2 · 这条介绍什么产品？') + ' <small>选一个，或先不指定</small>';
-  var pn = PRODUCTS[st.prod];
-  if(pn === '先不指定'){ demoNote.textContent = '未指定商品：真实 App 会按店铺与灵感来写，不乱用别的商品；本离线样例仍以「四川汉源花椒 一级」为演示。'; }
-  else if(pn !== '四川汉源花椒 一级'){ demoNote.textContent = '已选「' + pn + '」。离线样例剧本固定为真实历史产出「汉源花椒一级」，仅作流程演示；真实 App 会按你选的商品来写。'; }
-  else { demoNote.textContent = '样例剧本以「四川汉源花椒 一级」为演示商品；真实 App 里会按你实际选的商品与店铺资料来写。'; }
-}
-function curVariant(){ var arr = variants(); return arr[st.variant % arr.length]; }
-function renderIdle(){
-  stageEl.innerHTML = '<div class="stage-idle"><div class="big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></div><b>先在左边选一条灵感</b><p>点「先看剧本」，这里会出现编导剧本卡；看完点「拍成视频」，就能看到样例成片、发布包，以及发完之后要回填的三件事。</p><div class="idle-steps"><span>① 看剧本</span><span>② 看成片</span><span>③ 复制发布包</span><span>④ 回填到店</span></div></div>';
-}
-function renderScript(){
-  curScript = curVariant(); var s = curScript; var isP = st.mode === 'product';
-  var beats = (s.beats && s.beats.length) ? '<div class="beats">分镜：' + s.beats.map(function(b){ return '<i>' + esc(b.time || '') + ' ' + esc(b.label || '') + '</i>'; }).join('') + '</div>' : '';
-  var dlg = (s.dialogue || []).map(function(d){ return '<p><b>' + esc(d.speaker) + '：</b>' + esc(d.text) + '</p>'; }).join('');
-  var ending = s.ending || s.cta || '';
-  stageEl.innerHTML = '<div class="script-card"><div class="byline"><span class="bd">编导</span><span>' + (isP ? '产品介绍 · 20 秒样例' : '短剧 · 15 秒样例') + ' · 来自项目真实历史产出</span></div><h3>' + esc(s.title) + '</h3><p class="logline">' + esc(s.logline) + '</p><div class="dlg">' + dlg + '</div>' + (ending ? '<div class="endline"><span>' + (isP ? '到店' : '结尾') + '</span><div>' + esc(ending) + '</div></div>' : '') + beats + '<div class="script-actions"><button type="button" class="btn ghost" data-act="another">换一版</button><button type="button" class="btn orange" data-act="render">' + (isP ? '拍成视频 · 看成片样例 →' : '拍成视频 · 看成片样例 →') + '</button></div></div>';
-}
-function buildKit(s, isP){
-  var title = String((s.titles && s.titles[0]) || s.title || '小店短剧').replace(/^["'“”《》]+|["'“”《》]+$/g, '').slice(0, 28);
-  var rawTags = (s.hashtags || []).concat(['#同城好店','#实体店','#小店日常','#新发地老周调料批发']).filter(Boolean);
-  var seen = {}; var tags = [];
-  rawTags.forEach(function(t){ t = String(t).trim(); if(!t) return; if(t.charAt(0) !== '#') t = '#' + t; if(t.length > 1 && !seen[t]){ seen[t] = 1; tags.push(t); } });
-  tags = tags.slice(0, 8);
-  var tagsLine = tags.join(' ');
-  var caption = [title, String(s.logline || '').trim(), String(s.cta || '').trim(), tagsLine].filter(Boolean).join(NL);
-  var cover = title.length > 10 ? title.slice(0, 10) + '…' : title;
-  var pinned = isP ? '到店说一句“看花椒来的”，先闻再拿；想先看货、问价，直接私信我。' : '想来的师傅，点视频下面的定位就能导航到店；到店说一句“看短剧来的”。想问价、想先看货，直接私信我。';
-  var dm = '师傅，店在' + STORE + '（北京丰台新发地调料市场 A 区 18 号），点视频下方定位能导航；想先看货 / 问价，私信我就行，到店找我。';
-  var steps = ['把这条视频下载到手机（安卓点“下载视频”；苹果长按视频 → “存储到相册”）。','打开抖音（或微信视频号）→ 点底部“+” → 从相册选这条视频 → 下一步。','点“写文案”，长按粘贴上面复制的文案；再点“添加位置 / 定位”选自家店（没有定位就手动写门店地址）。','点发布。发完在自己视频的评论区，发下面这条“置顶评论”。','有人评论或私信问，就按下面的话回，尽量约他到店或加个微信。'];
-  return { title:title, caption:caption, tagsLine:tagsLine, cover:cover, pinned:pinned, dm:dm, steps:steps };
-}
-function renderDone(){
-  curScript = curVariant(); var s = curScript; var isP = st.mode === 'product'; curKit = buildKit(s, isP); var k = curKit;
-  var media = '';
-  if(isP){
-    media = '<div class="prod-frames"><figure><img src="' + IMG['prod-frame-1'] + '" alt="产品成片画面 1"><figcaption>抓一把 · 摊开</figcaption></figure><figure><img src="' + IMG['prod-frame-2'] + '" alt="产品成片画面 2"><figcaption>捻一捻 · 闻香</figcaption></figure><figure><img src="' + IMG['prod-frame-3'] + '" alt="产品成片画面 3"><figcaption>清水碗 · 看汤色</figcaption></figure></div><div class="done-meta">产品介绍成片样例 · 真实历史成片抽帧（高清版 2K）；本离线文件内嵌了短剧成片视频，产品成片以真实画面展示。</div>';
-  } else {
-    media = '<video class="demo-video" controls playsinline preload="none" poster="' + IMG['poster'] + '" src="' + VIDEO + '"></video><div class="done-meta">样例成片 · 历史真实生成 + V11.11 新版 3 秒片尾卡（演示店 19 条旧成片已全部重制为新卡；720P 压缩展示）。</div>';
-  }
-  var more = '<details><summary>更多：话题 · 封面字 · 置顶评论 · 发布步骤 · 回客话术</summary><div class="pub-more"><div><b>话题标签</b><pre>' + esc(k.tagsLine) + '</pre></div><div><b>封面字（选封面用）</b>' + esc(k.cover) + '</div><div><b>置顶评论</b><pre>' + esc(k.pinned) + '</pre></div><div><b>不会发？照着这 5 步点</b><ol>' + k.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div><div><b>有人问，这样回</b><pre>' + esc(k.dm) + '</pre></div></div></details>';
-  stageEl.innerHTML = '<div class="done-card"><div class="done-top"><b>' + esc(k.title) + '</b><span class="pill-ok">● 已出片 · 样例</span></div>' + media + '<div class="pub"><div class="pub-head"><b>发布包 · 一键复制去发</b><button type="button" class="copybtn" data-act="copy" data-k="caption">复制文案</button></div><pre>' + esc(k.caption) + '</pre><div class="pub-quick"><button type="button" class="copybtn" data-act="copy" data-k="pinned">复制置顶评论</button><button type="button" class="copybtn" data-act="copy" data-k="dm">复制回客话术</button></div>' + more + '</div><div class="done-actions"><button type="button" class="btn ghost" data-act="reset">换个灵感再来</button><span>发完记得回作品库记：到店 / 问价 / 成交</span></div></div>';
-}
-function showCopyBox(label, txt){
-  $('cbTitle').textContent = label + ' · 手动复制';
-  var ta = $('cbText'); ta.value = txt;
-  $('copybox').classList.add('open');
-  setTimeout(function(){ try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); } catch(e){} }, 60);
-}
-function copyText(txt, label){
-  function fallback(){
-    var ok = false;
-    try { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.focus(); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta); } catch(e){ ok = false; }
-    if(ok){ toast(label + '已复制，去发布页粘贴'); } else { showCopyBox(label, txt); }
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast(label + '已复制，去发布页粘贴'); }).catch(fallback); }
-  else fallback();
-}
-$('cbClose').addEventListener('click', function(){ $('copybox').classList.remove('open'); });
-$('copybox').addEventListener('click', function(e){ if(e.target === $('copybox')) $('copybox').classList.remove('open'); });
-$('cbPick').addEventListener('click', function(){ var ta = $('cbText'); ta.focus(); ta.select(); try { ta.setSelectionRange(0, ta.value.length); } catch(e){} var ok = false; try { ok = document.execCommand('copy'); } catch(e){} toast(ok ? '已复制，去发布页粘贴' : '已全选，请按 Ctrl / ⌘ + C 复制'); });
-stageEl.addEventListener('click', function(e){
-  var b = e.target.closest('[data-act]'); if(!b) return; var act = b.getAttribute('data-act');
-  if(act === 'another'){ st.variant = (st.variant + 1) % variants().length; renderScript(); }
-  else if(act === 'render'){ st.stage = 'done'; renderDone(); }
-  else if(act === 'reset'){ st.stage = 'idle'; st.variant = 0; renderIdle(); }
-  else if(act === 'copy'){ var key = b.getAttribute('data-k'); if(curKit && curKit[key]){ var labels = { caption:'发布文案', pinned:'置顶评论', dm:'回客话术', tagsLine:'话题标签' }; copyText(curKit[key], labels[key] || '内容'); } }
-});
-$('demoMode').addEventListener('click', function(e){
-  var b = e.target.closest('button[data-m]'); if(!b) return; st.mode = b.getAttribute('data-m'); st.tpl = 0; st.variant = 0; st.stage = 'idle';
-  Array.prototype.forEach.call($('demoMode').querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
-  renderRail(); renderProducts(); renderIdle();
-});
-rail.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; var i = parseInt(b.getAttribute('data-i'), 10); st.tpl = i; st.variant = templates()[i].v; renderRail(); if(st.stage === 'script') renderScript(); else if(st.stage === 'done'){ st.stage = 'script'; renderScript(); } });
-prodWrap.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; st.prod = parseInt(b.getAttribute('data-i'), 10); renderProducts(); if(st.stage === 'done'){ st.stage = 'script'; renderScript(); } });
-$('btnPreview').addEventListener('click', function(){ st.stage = 'script'; renderScript(); if(window.innerWidth < 900){ setTimeout(function(){ stageEl.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 60); } });
-
-/* ---------- 启动 ---------- */
-galleryTheme = resolved();
-syncThemeButtons();
-document.documentElement.setAttribute('data-theme', resolved());
-renderPhone();
-renderGallery();
-renderRail(); renderProducts(); renderIdle();
-setTimeout(function(){ try { ['home','ops','assistant','orders','me','shortdrama','shortdrama-product','products','works','studio','ledger','customers','settings'].forEach(function(p){ ['light','dark'].forEach(function(m){ var im=new Image(); im.src=IMG[p+'-'+m]; }); }); } catch(e){} }, 1800);
+  var LIVE='http://wholesale.39.96.21.154.sslip.io:8787/';
+  var state={device: (window.innerWidth>=980?'d':'m'), day:0, shot:'home', cust:'buyer-top'};
+  function $(s,el){return (el||document).querySelector(s)}
+  function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))}
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1900)}
+  // theme
+  var savedTheme='';try{savedTheme=localStorage.getItem('wa_portfolio_theme')||''}catch(e){}
+  if(savedTheme==='dark'||savedTheme==='light')document.documentElement.dataset.theme=savedTheme;
+  function syncThemeBtn(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐'}
+  syncThemeBtn();
+  $('#themeBtn').addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('wa_portfolio_theme',d)}catch(e){}syncThemeBtn()});
+  // mobile menu
+  var menu=$('#mobileMenu');$('#menuBtn').addEventListener('click',function(){menu.classList.toggle('show')});$$('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('show')})});
+  document.addEventListener('click',function(e){if(menu.classList.contains('show')&&!e.target.closest('.nav'))menu.classList.remove('show')});
+  // nav scrolled & scrollspy
+  var nav=$('#nav');window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
+  var sectionIds=['why','day','app','studio','customer','calc','start'];
+  var spy=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){$$('#navLinks a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -52% 0px',threshold:0});
+  sectionIds.forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
+  // reveal
+  var rev=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rev.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.04});
+  $$('.reveal').forEach(function(el){if(!el.classList.contains('in'))rev.observe(el)});
+  // device toggle (synced across day + gallery)
+  function setDevice(d){state.device=d;document.documentElement.dataset.device=d;$$('[data-device-toggle] button').forEach(function(b){var on=b.getAttribute('data-device')===d;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+  $$('[data-device-toggle] button').forEach(function(b){b.addEventListener('click',function(){setDevice(b.getAttribute('data-device'))})});
+  // data
+  var DAY=[
+   {t:'08:30',short:'开门先看首页',title:'一打开，今天的事就排好了。',desc:'今天卖了多少、毛利多少、净利多少、还有多少没收——四个数一眼看完。下面「今天先做」把催欠款、跟客户、拍一条按顺序列好，不用自己操心先干啥。',bullets:['首页四数：今天卖了 / 毛利 / 净利 / 还没收','今天先做：欠款、跟进、内容，按重要程度排','Aa 大字模式：字更大，50+ 也能看清'],href:LIVE,label:'去首页看',m:'assets/p/home-m.jpg',d:'assets/p/home-d.jpg',cap:'演示店 · 新发地老周调料批发（样例数据）'},
+   {t:'09:10',short:'来单了，录一单',title:'录一单，比发微信还快。',desc:'填客户名、选店里的商品（或直接写货名）、填数量单价；下面选「已收清 / 赊账 / 收了一部分」。合计、成本、毛利系统自动算，收款方式一笔一笔记着。',bullets:['客户 / 商品 / 收款 分区清楚，大字大按钮','已收清、赊账、收了一部分，三种都能记','保存后首页、订单、算账自动同步'],href:LIVE+'orders',label:'去录一单',m:'assets/p/orderform-m.jpg',d:'assets/p/orderform-d.jpg',cap:'录入订单（演示店样机，未提交）'},
+   {t:'10:00',short:'问一句，今天先做什么',title:'不知道先干啥？问它一句就行。',desc:'像跟人说话一样问「今天该做什么？」——助手把催款、新询价、老客户跟进按顺序列出来，还问你“要先记一笔收款还是先回询价？”。要它动手改账，会先弹确认卡，你点确认才写入。',bullets:['查账、催款、写口播：说一句就行','写操作先确认，点「先不记」数据不变','回答下面还能接着问 / 直达看账、去片场'],href:LIVE+'assistant',label:'去问助手',m:'assets/p/assistant-m.jpg',d:'assets/p/assistant-d.jpg',cap:'经营助手 · 演示店历史会话'},
+   {t:'15:00',short:'让片场拍一条',title:'卖什么、多少钱、给谁看——说清楚就能拍。',desc:'选一个按你行业匹配的灵感，再选一个店里的产品；先点「先看剧本（免费）」看看，不满意就换；满意了点「拍成视频」。不会写也没关系，点上面灵感，或说一句卖什么、多少钱、给谁看。',bullets:['短剧带货 / 产品介绍，两种模式按需选','灵感按行业匹配：水果生鲜、调料干货、卤味、鲜花…','先看剧本免费；成片带店名到店卡'],href:LIVE+'short-drama',label:'去片场',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg',cap:'片场 STUDIO · 演示店（样例数据）'},
+   {t:'17:00',short:'发给客户，等客人到店',title:'发出去的每一下，都有地方落。',desc:'视频发抖音/朋友圈；商品展示页的链接或二维码发给客户——看货、看价、打电话、留询价都在一个页里。客人到店或问价后，回来点一下回填，这个月内容到底带来多少，心里有数。',bullets:['客户打开就是商品页：看图、看价、一键打电话','询价自动进「客户与询价」，不自动改账','到店/问价/成交回填，效果看得见'],href:LIVE+'s/xinfadi-spice',label:'看演示买家页',m:'assets/p/buyer-top.jpg',d:'assets/p/buyer-d.jpg',cap:'客户看到的商品展示页（演示店买家页）'}
+  ];
+  var GAL=[
+   {g:'经营',key:'home',label:'首页',ico:'首',title:'今天的事，一屏看完',desc:'今天卖了、毛利、净利、还没收四个数；今天先做把欠款、客户跟进、内容安排清楚。新店也有「开张第一件事」带路。',chips:['今日四数','今天先做','大字模式'],href:LIVE,m:'assets/p/home-m.jpg',d:'assets/p/home-d.jpg'},
+   {g:'经营',key:'orders',label:'订单列表',ico:'单',title:'每一单都查得到',desc:'今天 / 近7天 / 全部筛选；已收清、部分、赊账、已作废状态一眼分清；点开能看收款记录、改单、作废恢复。',chips:['按时间/状态筛选','收款记录逐笔','作废/恢复'],href:LIVE+'orders',m:'assets/p/orders-m.jpg',d:'assets/p/orders-d.jpg'},
+   {g:'经营',key:'orderform',label:'录入订单',ico:'录',title:'录单像填三张小便签',desc:'客户、商品、收款三段疏朗分区；数量单价小计自动算；已收清/赊账/收了一部分和微信/支付宝/现金/转账都能选。',chips:['分区更大更清楚','自动算合计','部分收款累加'],href:LIVE+'orders',m:'assets/p/orderform-m.jpg',d:'assets/p/orderform-d.jpg'},
+   {g:'经营',key:'ledger',label:'经营算账',ico:'账',title:'卖了多少、赚了多少，口径写清楚',desc:'日报/区间/商品排行/支出/每日销售；应收标清“本时间段内”；销售额、毛利、净利、估算口径都写在页面上，不玩模糊。',chips:['日报/区间','商品排行','口径写明'],href:LIVE+'ledger',m:'assets/p/ledger-m.jpg',d:'assets/p/ledger-d.jpg'},
+   {g:'经营',key:'assistant',label:'经营助手',ico:'AI',title:'像跟人说话一样问账、问客户',desc:'查账、催款、写口播；回答直接给重点和下一步。要记收款/改单/改价，先出确认卡，点确认才写入；下面还能接着问。',chips:['说人话','写操作先确认','还能接着问'],href:LIVE+'assistant',m:'assets/p/assistant-m.jpg',d:'assets/p/assistant-d.jpg'},
+   {g:'内容',key:'shortdrama',label:'片场 · 创作',ico:'片',title:'选灵感、选产品，先看剧本再拍',desc:'短剧带货 / 产品介绍两种模式；灵感按行业匹配；不会写就点上面灵感或说一句卖什么；生成前先看免费剧本；成片带店名、价格与到店片尾卡。',chips:['短剧/产品介绍','先看剧本免费','按行业匹配'],href:LIVE+'short-drama',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg'},
+   {g:'内容',key:'buyer',label:'客户商品页',ico:'客',title:'发给客户看货、问价的页面',desc:'客户点链接/扫码打开：看全部商品、价格、起订、参考库存、公告、电话；点商品看详情；一键打电话、提交采购询价。不用下载/注册/小程序。',chips:['不用小程序','看货+询价','一键打电话'],href:LIVE+'s/xinfadi-spice',m:'assets/p/buyer-top.jpg',d:'assets/p/buyer-d.jpg'},
+   {g:'内容',key:'buyerdetail',label:'商品详情页',ico:'详',title:'点开一件货，细节看明白',desc:'商品大图、价格、起订、参考库存、规格属性（保质期/产地/品种/等级/包装）、描述，以及询价/订货入口。',chips:['大图+规格','参考库存','询价/订货'],href:LIVE+'s/xinfadi-spice',m:'assets/p/buyer-detail.jpg',d:'assets/p/buyerdetail-d.jpg'},
+   {g:'内容',key:'catalog',label:'分享工具',ico:'享',title:'复制链接、保存二维码、发转发素材',desc:'商家端「客户商品展示页」：一个买家入口，复制链接/转发素材、保存二维码；还能给老客户生成专属转发链接，谁带来的询价记谁名下。',chips:['链接/二维码','转发素材','专属链接归因'],href:LIVE+'catalog',m:'assets/p/share-tool.jpg',d:'assets/p/catalog-d.jpg'}
+  ];
+  var CUST=[
+   {key:'top',label:'客户看货页',img:'assets/p/buyer-top.jpg',cap:'① 客户打开链接：店铺介绍、地址电话、公告、全部商品（图/价/起订/参考库存）'},
+   {key:'detail',label:'商品详情',img:'assets/p/buyer-detail.jpg',cap:'② 点任一商品：大图、价格、起订、规格产地、描述、询价/订货入口'},
+   {key:'inquiry',label:'采购询价',img:'assets/p/buyer-inquiry.jpg',cap:'③ 客户填称呼/电话/需求 → 提交询价，进商家「客户与询价」，不自动改账'},
+   {key:'partner',label:'二批/代理申请',img:'assets/p/partner.jpg',cap:'④ 公开版 /catalog/短码 带搜索 + 二批/代理申请，适合招下游'},
+   {key:'share',label:'商家分享工具',img:'assets/p/share-tool.jpg',cap:'⑤ 商家端「客户商品展示页」：复制链接/保存二维码/转发素材/老客户专属链接'}
+  ];
+  // DAY render
+  var dayStepsEl=$('#daySteps'),dayDots=$('#dayDots');
+  DAY.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.className='day-step';b.setAttribute('role','tab');b.innerHTML='<span class="t">'+it.t+'</span><span class="n">'+(i+1)+'</span><span class="txt"><b>'+it.short+'</b><small>'+it.t+'</small></span>';b.addEventListener('click',function(){setDay(i)});dayStepsEl.appendChild(b);var dot=document.createElement('i');dayDots.appendChild(dot)});
+  function setDay(i){i=Math.max(0,Math.min(DAY.length-1,i));state.day=i;var it=DAY[i];$$('.day-step',dayStepsEl).forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false')});$$('i',dayDots).forEach(function(d,k){d.classList.toggle('on',k===i)});$('#dayTitle').textContent=it.title;$('#dayDesc').textContent=it.desc;$('#dayBullets').innerHTML=it.bullets.map(function(x){return '<li>'+x+'</li>'}).join('');$('#dayImgM').src=it.m;$('#dayImgD').src=it.d;$('#dayImgM').alt='老板的一天：'+it.short+'（手机）';$('#dayImgD').alt='老板的一天：'+it.short+'（电脑）';$('#dayCaption').textContent=it.cap;$('#dayLink').textContent=it.label+' ↗';$('#dayLink').href=it.href;$('#dayPrev').disabled=i===0;$('#dayNext').disabled=i===DAY.length-1}
+  $('#dayPrev').addEventListener('click',function(){setDay(state.day-1)});$('#dayNext').addEventListener('click',function(){setDay(state.day+1)});
+  // GAL render
+  var galTabs=$('#galTabs');var lastGroup='';
+  GAL.forEach(function(it){if(it.g!==lastGroup){lastGroup=it.g;var g=document.createElement('div');g.className='gal-group';g.textContent=it.g==='经营'?'经营 · 管生意':'内容 · 管获客';galTabs.appendChild(g)}var b=document.createElement('button');b.type='button';b.className='gal-tab';b.setAttribute('role','tab');b.dataset.key=it.key;b.innerHTML='<span class="g-ico">'+it.ico+'</span>'+it.label+'<small>›</small>';b.addEventListener('click',function(){setShot(it.key)});galTabs.appendChild(b)});
+  function setShot(key){var it=GAL.filter(function(x){return x.key===key})[0]||GAL[0];state.shot=it.key;$$('.gal-tab',galTabs).forEach(function(b){var on=b.dataset.key===it.key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});$('#galImgM').src=it.m;$('#galImgD').src=it.d;$('#galImgM').alt=it.title+'（手机）';$('#galImgD').alt=it.title+'（电脑）';$('#galTitle').textContent=it.title;$('#galDesc').textContent=it.desc;$('#galChips').innerHTML=it.chips.map(function(x){return '<i>'+x+'</i>'}).join('');$('#galLink').href=it.href}
+  // CUST render
+  var custTabs=$('#custTabs');
+  CUST.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it.label;b.dataset.key=it.key;b.setAttribute('role','tab');b.addEventListener('click',function(){setCust(it.key)});custTabs.appendChild(b)});
+  function setCust(key){var it=CUST.filter(function(x){return x.key===key})[0]||CUST[0];state.cust=it.key;$$('button',custTabs).forEach(function(b){var on=b.dataset.key===it.key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});$('#custImg').src=it.img;$('#custImg').alt=it.label;$('#custCap').textContent=it.cap}
+  // init
+  setDevice(state.device);setDay(0);setShot('home');setCust('top');
+  // copy buttons
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');function done(){toast('已复制：'+(t.length>36?t.slice(0,36)+'…':t))}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else{fallback()}function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('复制失败，请长按链接手动复制')}}})});
+  // modals
+  function openModal(id){var m=document.getElementById(id);if(m){m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}}
+  function closeModal(id){var m=document.getElementById(id);if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow='';if(id==='lightbox'){$('#lbImg').src=''}}}
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){menu.classList.remove('show');openModal(b.getAttribute('data-open')==='qr'?'qrModal':'qrModal')})});
+  $$('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeModal(b.getAttribute('data-close'))})});
+  $$('.modal-mask').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModal(m.id)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal('qrModal');closeModal('lightbox');menu.classList.remove('show')}});
+  // lightbox
+  $$('[data-lightbox]').forEach(function(b){b.addEventListener('click',function(){$('#lbImg').src=b.getAttribute('data-lightbox');$('#lbCap').textContent=b.getAttribute('data-cap')||'';$('#lbTitle').textContent='成片截帧';openModal('lightbox')})});
+  // calc
+  var elTotal=$('#cTotal'),elPaid=$('#cPaid'),elNow=$('#cNow');
+  function num(el){var v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v}
+  function money(v){return '¥'+v.toFixed(2)}
+  function calc(){var total=num(elTotal),paid=num(elPaid),now=num(elNow);var afterPaid=paid+now;var over=afterPaid>total+0.005;var out=Math.max(0,total-afterPaid);$('#cPaidOut').textContent=money(afterPaid);$('#cOut').textContent=money(out);$('#cNowRow').textContent=(now>0?'+':'')+money(now);$('#cBar').style.width=Math.max(0,Math.min(100,total>0?afterPaid/total*100:0))+'%';$('#cWarn').classList.toggle('show',over);$('#cCount').textContent=String(2+(now>0?1:0));}
+  [elTotal,elPaid,elNow].forEach(function(el){el.addEventListener('input',calc)});
+  $$('[data-add]').forEach(function(b){b.addEventListener('click',function(){var cur=parseFloat(elNow.value)||0;elNow.value=String(cur+(parseFloat(b.getAttribute('data-add'))||0));calc()})});
+  $('#calcReset').addEventListener('click',function(){elTotal.value='200';elPaid.value='60';elNow.value='10';calc()});calc();
+  // first reveal on load
+  setTimeout(function(){$$('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('in')})},80);
 })();
 </script>
 </body>

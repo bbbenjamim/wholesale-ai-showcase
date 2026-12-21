@@ -1,5 +1,6 @@
-# 批发生意助手 · 项目总览 × 最新 App（V11）
+# 批发生意助手 · 交互式作品集（V11.21）
 
-- 展示页：https://bbbenjamim.github.io/wholesale-ai-showcase/
-- 单文件离线版，图片、样例视频、二维码全部内嵌。
-- 演示数据均为样例；页面不含任何密钥或真实客户隐私。
+- 主站（交互式作品集，手机/电脑同步）：https://bbbenjamim.github.io/wholesale-ai-showcase/
+- 旧版项目总览 × 最新 App 离线交互演示：https://bbbenjamim.github.io/wholesale-ai-showcase/overview.html
+- 离线单文件版：workspace deliverables/批发商AI服务平台-交互式作品集-V11.21.html（图片、样例视频、二维码全部内嵌）
+- 演示数据均为样例；不含密钥或真实客户隐私。
