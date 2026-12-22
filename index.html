@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>批发生意助手 · 把生意，做简单。（交互式作品集 V11.22 · 新增专设电脑版）</title>
-<meta name="description" content="给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：账算得清，视频拍得出，客户到店记得住。手机/电脑同步 · 新增专设电脑版 · 交互式作品集。">
+<title>批发生意助手 · 把生意，做简单。（交互式作品集 V11.23 · 创意导演 Agent）</title>
+<meta name="description" content="给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：账算得清，视频拍得出，客户到店记得住。手机/电脑同步 · 创意导演 Agent · 交互式作品集。">
 <meta name="theme-color" content="#FF6A3D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF6A3D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='36' font-weight='900' fill='white' font-family='sans-serif'%3E%E6%89%B9%3C/text%3E%3C/svg%3E">
 <style>
@@ -359,7 +359,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
 .day-steps,.gal-tabs{max-width:100%}
 @media (max-width:980px){.day-side,.gal-tabs{width:100%;overflow:hidden}.day-steps{width:100%;min-width:0;overflow-x:auto}.gal-tabs{width:100%;min-width:0;overflow-x:auto}.day-steps::-webkit-scrollbar,.gal-tabs::-webkit-scrollbar{display:none}}
 
-/* ===== V11.22 电脑版介绍条 ===== */
+/* ===== V11.23 电脑版介绍条 ===== */
 .desk-banner{display:grid;grid-template-columns:1.04fr .96fr;gap:24px;align-items:center;margin:20px 0 16px;padding:26px 26px 24px;border-radius:26px;background:radial-gradient(420px 260px at 100% 0%,rgba(255,120,69,.28),transparent 68%),linear-gradient(140deg,#1B1713 0%,#12100D 58%,#22140D 100%);color:#F8F3EC;box-shadow:var(--shadow);overflow:hidden;position:relative}
 .desk-banner .eyebrow{color:#FFB08F;background:rgba(255,122,69,.16)}
 .desk-banner .eyebrow:before{background:#FF8A5E}
@@ -381,6 +381,24 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
 .mb2{right:0;bottom:-6px;width:74%;transform:rotate(1.6deg);z-index:2}
 @media (max-width:980px){.desk-banner{grid-template-columns:1fr;padding:20px 16px 18px;gap:16px}.desk-banner-shots{min-height:0;display:flex;flex-direction:column;gap:10px}.mini-browser{position:relative;width:100%!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}}
 @media (max-width:560px){.desk-feats{grid-template-columns:1fr}.desk-banner{padding:18px 14px 16px}}
+
+
+/* ===== V11.23 片场 · 创意导演 Agent 展示 ===== */
+.agent-showcase{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:center;background:linear-gradient(160deg,#FFF8F2 0%,#FFFDF9 60%,#F7F4EE 100%);border:1px solid rgba(255,106,61,.16);border-radius:26px;padding:24px 24px 22px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
+.agent-copy h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.035em;line-height:1.22;margin:9px 0 8px;color:#17140F}
+.agent-copy>p{font-size:13.5px;line-height:1.82;color:#4A4238;margin:0 0 13px;max-width:560px}
+.agent-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:13px}
+.agent-steps>div{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.72);border:1px solid rgba(22,19,15,.06);border-radius:13px;padding:9px 10px}
+.agent-steps b{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#C7411A;background:rgba(255,106,61,.11);border-radius:6px;padding:2px 5px;margin-top:1px}
+.agent-steps span{font-size:11px;line-height:1.6;color:#6F665A}
+.agent-steps strong{display:block;font-size:12px;font-weight:800;color:#221E19;margin-bottom:1px}
+.agent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.agent-tags i{font-style:normal;font-size:11px;font-weight:700;color:#C7411A;background:rgba(255,106,61,.09);border:1px solid rgba(255,106,61,.16);border-radius:999px;padding:4px 9px}
+.agent-note{font-size:11px;line-height:1.72;color:#7A7165;background:rgba(255,255,255,.7);border-left:3px solid #FF6A3D;border-radius:0 10px 10px 0;padding:8px 10px}
+.agent-phone-wrap{display:flex;flex-direction:column;align-items:center;gap:9px}
+.agent-phone{width:252px;transform:rotate(1.6deg)}
+.agent-phone-cap{font-size:10.5px;font-weight:600;color:#8A8175;text-align:center;line-height:1.6}
+@media (max-width:980px){.agent-showcase{grid-template-columns:1fr;padding:16px 14px 15px;gap:14px}.agent-phone{width:232px}.agent-phone-wrap{order:1}.agent-copy{order:2}.agent-steps{grid-template-columns:1fr}}
 
 /* responsive */
 @media (max-width:980px){
@@ -489,13 +507,13 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <div class="reveal in">
         <span class="eyebrow">给 50+ 批发档口和社区小店的 AI 工作台</span>
         <h1>把生意，<em>做简单。</em><small>账算得清，视频拍得出，客人到店记得住。</small></h1>
-        <p class="hero-lead">手机上像原生 App 一样好点；坐到电脑前，自动切到<b>专设电脑版工作台</b>——左边深色导航、顶部工具栏、双栏经营仪表盘，助手有右侧副驾，片场左边灵感右边创作指令。<b>不是把手机界面放大</b>，两端记的是同一本账、同一批视频、同一批客户。</p>
+        <p class="hero-lead">手机上像原生 App 一样好点；坐到电脑前，自动切到<b>专设电脑版工作台</b>——左边深色导航、顶部工具栏、双栏经营仪表盘，助手有右侧副驾，片场左边灵感右边创作指令。<b>不是把手机界面放大</b>，两端记的是同一本账、同一批视频、同一批客户。</p><p class="hero-lead" style="margin-top:-10px"><b>片场全新升级：</b>没有上架商品、没传图、资料不全都<b>不用先补</b>——直接说一句「新到的嵌缝石膏做个产品介绍」，创意导演 Agent 先想灵感、再写分镜，看完「灵感手记」不满意还能接着聊着改。</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#day">看看老板的一天 <span>↓</span></a>
           <a class="btn btn-ink btn-lg" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a>
           <button type="button" class="btn btn-ghost btn-lg" data-open="qr">扫码在微信看</button>
         </div>
-        <div class="hero-trust"><span><i></i>已上线 V11.22 · 新增专设电脑版</span><span><i></i>微信里直接打开，不用下载 App</span><span><i></i>手机 App 骨架 / 电脑专设工作台</span><span><i></i>86 项自动测试通过</span></div>
+        <div class="hero-trust"><span><i></i>已上线 V11.23 · 创意导演 Agent 自由创作</span><span><i></i>微信里直接打开，不用下载 App</span><span><i></i>手机 App 骨架 / 电脑专设工作台</span><span><i></i>86 项自动测试通过</span></div>
         <div class="hero-live"><span>线上真机</span><code>http://wholesale.39.96.21.154.sslip.io:8787/</code><button type="button" class="mini-copy" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/">复制链接</button></div>
       </div>
       <div class="hero-stage reveal in">
@@ -585,7 +603,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <div class="sec-head reveal">
         <span class="eyebrow">实机画面 · 自由点看</span>
         <h2 class="sec-title">一个工作台，管生意；一个片场，管内容。</h2>
-        <p class="sec-desc">都是刚上线的 V11.22 真机截图（演示店）。点左边任意页面，切「手机 / 电脑」：手机是原生 App 骨架，电脑是专设工作台——不是同一套 UI 硬拉宽。</p>
+        <p class="sec-desc">都是刚上线的 V11.23 真机截图（演示店）。点左边任意页面，切「手机 / 电脑」：手机是原生 App 骨架，电脑是专设工作台——不是同一套 UI 硬拉宽。</p>
       </div>
       <div class="device-toggle reveal" data-device-toggle><button type="button" data-device="m" class="on">手机</button><button type="button" data-device="d">电脑</button></div>
     </div>
@@ -636,8 +654,28 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">片场 STUDIO · 真成片</span>
-      <h2 class="sec-title">不会写脚本、不会拍？把卖什么说清楚就行。</h2>
-      <p class="sec-desc">灵感按你的行业匹配（水果生鲜有开箱/切开/装袋/上秤，调料有拌料/闻香/看色…），产品、价格、称呼、店名都从你的店来；成片默认带 3 秒到店信息卡。电脑版片场左边看灵感与最近作品，右边固定「创作指令」面板，选好卖点一点就拍。</p>
+      <h2 class="sec-title">不会写、不会拍？说一句想拍什么，创意导演 Agent 先帮你想。</h2>
+      <p class="sec-desc">不再被“先上架商品/先补资料/先传图”拦住：一个新品、一道菜、一家店、一个想法，直接说就能开工。Agent 先读懂、找洞察、出「灵感手记」，再写 15 秒分镜；跟店相关的，自然带出店名和到店；跟店无关的独立创意，不硬塞店名。电脑版片场左边看灵感与作品，右边固定「创作指令」面板。</p>
+    </div>
+
+    <div class="agent-showcase reveal">
+      <div class="agent-copy">
+        <span class="eyebrow" style="color:#D9542C;background:rgba(255,106,61,.11)">片场新升级 · 创意导演 Agent</span>
+        <h3>不是模板填空：先想明白，再开拍。</h3>
+        <p>你说一句「我新到的嵌缝石膏做一个产品介绍」——它不要求你先上传商品、不要求店铺有地址电话、不要求传图，也不会硬套「新货到了」的模板。它会先调用行业常识，想出一个只属于这个产品的切口，再把动作链写成 3 个镜头。</p>
+        <div class="agent-steps">
+          <div><b>01</b><span><strong>读懂你要拍什么</strong>从原话识别主角、人群、真正想让人记住/相信的点</span></div>
+          <div><b>02</b><span><strong>找洞察与切口</strong>想一个反套路的记忆点：用画面动作当证据，不堆形容词</span></div>
+          <div><b>03</b><span><strong>写「灵感手记」</strong>核心创意、开场钩子、为什么有戏、备选方向都写给你看</span></div>
+          <div><b>04</b><span><strong>写 15 秒分镜并自检</strong>口播、画面、事实边界、包装无字自检；不过就重写</span></div>
+        </div>
+        <div class="agent-tags"><i>零前置条件</i><i>不先上架商品</i><i>不补资料/不传图</i><i>对话式改稿</i><i>换一版新灵感</i><i>页面不出现生成费用</i></div>
+        <div class="agent-note">真实测试：陈记家常菜（缺地址电话、无商品）→「新到的嵌缝石膏做产品介绍」→ 约 12 秒出灵感 + 脚本 → 点击拍摄成功出片；对不相关的店不硬塞店名，对相关的店（土鸡蛋）自然带出店名与到店。</div>
+      </div>
+      <div class="agent-phone-wrap">
+        <div class="phone agent-phone"><div class="screen"><img src="assets/p/muse-m.jpg" alt="创意导演 Agent：灵感手记与嵌缝石膏产品介绍脚本" loading="lazy"></div></div>
+        <div class="agent-phone-cap">真机截图 · 创意导演 Agent 写的「灵感手记」+ 嵌缝石膏脚本</div>
+      </div>
     </div>
     <div class="studio-modes">
       <div class="mode-card reveal">
@@ -653,7 +691,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
         <ul><li>产品+真实动作占画面 2/3 以上</li><li>按品类拍：水果切果、调料看色闻香、熟食切盘…</li><li>店名、产品、价格、到店口播三处一致</li><li>不用出镜也能拍（手部/产品+画外音）</li></ul>
       </div>
     </div>
-    <div class="flow-row reveal"><span>点灵感 / 说一句卖什么</span><i>→</i><span>选产品 / 卖点</span><i>→</i><span>先看剧本（免费）</span><i>→</i><span>满意再拍成视频</span><i>→</i><span>下载 / 发布包 / 到店回填</span></div>
+    <div class="flow-row reveal"><span>说一句想拍什么（不用先上架商品）</span><i>→</i><span>Agent 出灵感手记 + 15 秒分镜</span><i>→</i><span>接着聊着改 / 换一版</span><i>→</i><span>满意再拍成视频</span><i>→</i><span>下载 / 发布包 / 到店回填</span></div>
     <div class="works-grid">
       <div class="work-card reveal">
         <div class="video-note"><span><b>短剧示例</b> · 演示店真实生成</span><span>约 15 秒 · 带声音</span></div>
@@ -680,7 +718,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
         </div>
       </div>
     </div>
-    <div class="studio-note reveal"><b>小细节：</b>V11.21 起，新成片不再叠加产品自己的角标水印；短剧和产品介绍各有自己的片尾/发布包话术（短剧说“看短剧来的”，产品介绍说“看产品视频来的”），不再互相串。资料不全/没选具体产品时，系统会直接提示补全，不会生成一条跟你店无关的通用段子。</div>
+    <div class="studio-note reveal"><b>小细节：</b>V11.23 起，片场不要求先上架商品、不要求选商品/传图/补全店铺资料，也没有“每天只能拍几条/必须留电话”的限制；页面不展示任何生成费用（先把体验做好，后续再定价）。成片不再叠产品角标水印；短剧和产品介绍各有自己的片尾/发布包话术。对客页/视频里的价格/规格仍不乱编，事实红线还在。</div>
   </div>
 </section>
 <!-- ============ CUSTOMER PAGE ============ -->
@@ -782,12 +820,12 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
             <div class="pilot"><b><i>2</i>当场拍 2 条</b><span>一条短剧、一条产品介绍；先看剧本满意再拍；下载后照着发布包发抖音/朋友圈。</span></div>
             <div class="pilot"><b><i>3</i>一周看回音</b><span>客户看商品页留询价；到店/问价/成交回填，看看哪条真带来人。</span></div>
           </div>
-          <div class="start-tags"><i>先免费/小范围试点</i><i>不承诺“保证带客”</i><i>跑出效果再谈费用</i><i>老板自己手机就能用</i></div>
+          <div class="start-tags"><i>先免费/小范围试点</i><i>不承诺“保证带客”</i><i>跑出效果再谈费用</i><i>老板自己手机就能用</i><i>拍视频不用先上架商品</i></div>
         </div>
         <div class="start-side">
           <h3>扫码打开线上版</h3>
           <p>微信扫一扫，直接进线上真机；电脑请直接用浏览器打开链接（自动进入电脑版）。</p>
-          <div class="qr-row"><div class="qr-box"><img src="assets/p/qr.png" alt="线上真机二维码"></div><div class="qr-txt"><b>批发生意助手 V11.22</b>电脑版已上线，打开即用<br>演示店账号见下方</div></div>
+          <div class="qr-row"><div class="qr-box"><img src="assets/p/qr.png" alt="线上真机二维码"></div><div class="qr-txt"><b>批发生意助手 V11.23</b>电脑版已上线，打开即用<br>演示店账号见下方</div></div>
           <div class="start-links">
             <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer"><span>线上真机<small>wholesale.39.96.21.154.sslip.io:8787</small></span><span class="go">打开 ↗</span></a>
             <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice" target="_blank" rel="noreferrer"><span>演示店买家页<small>客户看到的商品展示 + 询价页</small></span><span class="go">打开 ↗</span></a>
@@ -807,7 +845,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <div><div class="foot-brand"><span class="logo">批</span><b>批发生意助手</b></div><div class="foot-copy">给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：把账算清，把货拍成能发的视频，把客人到店记得住。</div></div>
       <div class="foot-links"><a href="#day">老板的一天</a><a href="#app">实机画面</a><a href="#studio">片场成片</a><a href="#customer">发给客户</a><a href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a></div>
     </div>
-    <div class="foot-note">V11.22 · 交互式作品集（手机 App 骨架 + 专设电脑版工作台；可点看实机画面、试算、看视频与买家页）。演示店数据与成片仅作功能展示，非真实经营结果；不承诺“保证获客/保证到店”。本页除明确的线上真机/演示店链接外，不写入任何真实数据。</div>
+    <div class="foot-note">V11.23 · 交互式作品集（手机 App 骨架 + 专设电脑版工作台；可点看实机画面、试算、看视频与买家页）。演示店数据与成片仅作功能展示，非真实经营结果；不承诺“保证获客/保证到店”。本页除明确的线上真机/演示店链接外，不写入任何真实数据。</div>
   </div>
 </footer>
 <!-- modals -->
@@ -847,7 +885,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
    {t:'08:30',short:'开门先看首页',title:'一打开，今天的事就排好了。',desc:'今天卖了多少、毛利多少、净利多少、还有多少没收——四个数一眼看完。下面「今天先做」把催欠款、跟客户、拍一条按顺序列好，不用自己操心先干啥。',bullets:['首页四数：今天卖了 / 毛利 / 净利 / 还没收','今天先做：欠款、跟进、内容，按重要程度排','Aa 大字模式：字更大，50+ 也能看清'],href:LIVE,label:'去首页看',m:'assets/p/home-m.jpg',d:'assets/p/home-d.jpg',cap:'演示店 · 新发地老周调料批发（样例数据）'},
    {t:'09:10',short:'来单了，录一单',title:'录一单，比发微信还快。',desc:'填客户名、选店里的商品（或直接写货名）、填数量单价；下面选「已收清 / 赊账 / 收了一部分」。合计、成本、毛利系统自动算，收款方式一笔一笔记着。',bullets:['客户 / 商品 / 收款 分区清楚，大字大按钮','已收清、赊账、收了一部分，三种都能记','保存后首页、订单、算账自动同步'],href:LIVE+'orders',label:'去录一单',m:'assets/p/orderform-m.jpg',d:'assets/p/orderform-d.jpg',cap:'录入订单（演示店样机，未提交）'},
    {t:'10:00',short:'问一句，今天先做什么',title:'不知道先干啥？问它一句就行。',desc:'像跟人说话一样问「今天该做什么？」——助手把催款、新询价、老客户跟进按顺序列出来，还问你“要先记一笔收款还是先回询价？”。要它动手改账，会先弹确认卡，你点确认才写入。',bullets:['查账、催款、写口播：说一句就行','写操作先确认，点「先不记」数据不变','回答下面还能接着问 / 直达看账、去片场'],href:LIVE+'assistant',label:'去问助手',m:'assets/p/assistant-m.jpg',d:'assets/p/assistant-d.jpg',cap:'经营助手 · 演示店历史会话'},
-   {t:'15:00',short:'让片场拍一条',title:'卖什么、多少钱、给谁看——说清楚就能拍。',desc:'选一个按你行业匹配的灵感，再选一个店里的产品；先点「先看剧本（免费）」看看，不满意就换；满意了点「拍成视频」。不会写也没关系，点上面灵感，或说一句卖什么、多少钱、给谁看。',bullets:['短剧带货 / 产品介绍，两种模式按需选','灵感按行业匹配：水果生鲜、调料干货、卤味、鲜花…','先看剧本免费；成片带店名到店卡'],href:LIVE+'short-drama',label:'去片场',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg',cap:'片场 STUDIO · 演示店（样例数据）'},
+   {t:'15:00',short:'让片场拍一条',title:'说一句想拍什么，创意导演 Agent 先帮你想灵感。',desc:'没有上架商品、没传图、店铺资料不全都不用先补：直接说「新到的嵌缝石膏做个产品介绍」，Agent 先读懂、找洞察、出一份「灵感手记」，再写成 15 秒分镜；不满意就接着说「再接地气一点、口播短一点、换个开头」。',bullets:['任何主题都能拍：新品、产品、门店故事、短剧…不用先上架/补资料/传图','灵感手记：先看它怎么想（核心创意/洞察/备选方向），再决定拍不拍','对话式改稿 + 换一版；满意再拍成视频（真实嵌缝石膏已出片）'],href:LIVE+'short-drama',label:'去片场',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg',cap:'片场 STUDIO · 创意导演 Agent（演示店）'},
    {t:'17:00',short:'发给客户，等客人到店',title:'发出去的每一下，都有地方落。',desc:'视频发抖音/朋友圈；商品展示页的链接或二维码发给客户——看货、看价、打电话、留询价都在一个页里。客人到店或问价后，回来点一下回填，这个月内容到底带来多少，心里有数。',bullets:['客户打开就是商品页：看图、看价、一键打电话','询价自动进「客户与询价」，不自动改账','到店/问价/成交回填，效果看得见'],href:LIVE+'s/xinfadi-spice',label:'看演示买家页',m:'assets/p/buyer-top.jpg',d:'assets/p/buyer-d.jpg',cap:'客户看到的商品展示页（演示店买家页）'}
   ];
   var GAL=[
@@ -856,7 +894,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
    {g:'经营',key:'orderform',label:'录入订单',ico:'录',title:'录单像填三张小便签',desc:'客户、商品、收款三段疏朗分区；数量单价小计自动算；已收清/赊账/收了一部分和微信/支付宝/现金/转账都能选。',chips:['分区更大更清楚','自动算合计','部分收款累加'],href:LIVE+'orders',m:'assets/p/orderform-m.jpg',d:'assets/p/orderform-d.jpg'},
    {g:'经营',key:'ledger',label:'经营算账',ico:'账',title:'卖了多少、赚了多少，口径写清楚',desc:'日报/区间/商品排行/支出/每日销售；应收标清“本时间段内”；销售额、毛利、净利、估算口径都写在页面上，不玩模糊。',chips:['日报/区间','商品排行','口径写明'],href:LIVE+'ledger',m:'assets/p/ledger-m.jpg',d:'assets/p/ledger-d.jpg'},
    {g:'经营',key:'assistant',label:'经营助手',ico:'AI',title:'像跟人说话一样问账、问客户',desc:'查账、催款、写口播；回答直接给重点和下一步。要记收款/改单/改价，先出确认卡，点确认才写入；下面还能接着问。',chips:['说人话','写操作先确认','还能接着问'],href:LIVE+'assistant',m:'assets/p/assistant-m.jpg',d:'assets/p/assistant-d.jpg'},
-   {g:'内容',key:'shortdrama',label:'片场 · 创作',ico:'片',title:'选灵感、选产品，先看剧本再拍',desc:'短剧带货 / 产品介绍两种模式；灵感按行业匹配；不会写就点上面灵感或说一句卖什么；生成前先看免费剧本；成片带店名、价格与到店片尾卡。',chips:['短剧/产品介绍','先看剧本免费','按行业匹配'],href:LIVE+'short-drama',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg'},
+   {g:'内容',key:'shortdrama',label:'片场 · 创作',ico:'片',title:'说一句想拍什么，Agent 先出灵感再写分镜',desc:'不用先上架商品/补资料/传图：产品介绍、门店故事、短剧都能直接说；创意导演 Agent 先出「灵感手记」（核心创意/开场钩子/备选方向），再写 15 秒分镜；可以接着聊着改、换一版，满意再拍。',chips:['零前置条件','灵感手记','对话式改稿'],href:LIVE+'short-drama',m:'assets/p/shortdrama-m.jpg',d:'assets/p/shortdrama-d.jpg'},
    {g:'内容',key:'buyer',label:'客户商品页',ico:'客',title:'发给客户看货、问价的页面',desc:'客户点链接/扫码打开：看全部商品、价格、起订、参考库存、公告、电话；点商品看详情；一键打电话、提交采购询价。不用下载/注册/小程序。',chips:['不用小程序','看货+询价','一键打电话'],href:LIVE+'s/xinfadi-spice',m:'assets/p/buyer-top.jpg',d:'assets/p/buyer-d.jpg'},
    {g:'内容',key:'buyerdetail',label:'商品详情页',ico:'详',title:'点开一件货，细节看明白',desc:'商品大图、价格、起订、参考库存、规格属性（保质期/产地/品种/等级/包装）、描述，以及询价/订货入口。',chips:['大图+规格','参考库存','询价/订货'],href:LIVE+'s/xinfadi-spice',m:'assets/p/buyer-detail.jpg',d:'assets/p/buyerdetail-d.jpg'},
    {g:'内容',key:'catalog',label:'分享工具',ico:'享',title:'复制链接、保存二维码、发转发素材',desc:'商家端「客户商品展示页」：一个买家入口，复制链接/转发素材、保存二维码；还能给老客户生成专属转发链接，谁带来的询价记谁名下。',chips:['链接/二维码','转发素材','专属链接归因'],href:LIVE+'catalog',m:'assets/p/share-tool.jpg',d:'assets/p/catalog-d.jpg'}
