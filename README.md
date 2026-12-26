@@ -1,8 +1,9 @@
-# 批发生意助手 · 苏开奕作品集与简历（V11.24 · 纯白网站版）
+# 苏开奕｜把不可能变成可能（极简作品集）
 
-- 主站（交互式作品集，手机 / 电脑同步，默认纯白，可手动切深色）：https://bbbenjamim.github.io/wholesale-ai-showcase/
-- 旧版项目总览 × App 离线交互演示：https://bbbenjamim.github.io/wholesale-ai-showcase/overview.html
-- 离线单文件版：`wholesale-ai/deliverables/批发商AI经营Agent-作品集与简历-纯白网站版.html`（图片、样例视频、二维码全部内嵌，不依赖服务器）
-- 产品体验入口（2026-12-26 可用；旧 sslip 域名被 ICP 拦截）：http://39.96.21.154:8787/
-- 视觉：白底 #FFFFFF · 冷灰层级 · 暖橙品牌色；来源为 V11.24 原作，原件备份在 `wholesale-ai/_portfolio/backups/portfolio-V11.24-warm-original.html`。
-- 演示数据均为样例；不含密钥或真实客户隐私。
+- 主站 · 纯白极简版：https://bbbenjamim.github.io/wholesale-ai-showcase/
+- 上一版 · 完整交互作品集归档：https://bbbenjamim.github.io/wholesale-ai-showcase/white-edition.html
+- 更早的项目总览归档：https://bbbenjamim.github.io/wholesale-ai-showcase/overview.html
+- 极简版离线单文件：`wholesale-ai/deliverables/苏开奕-把不可能变成可能-极简作品集.html`（约 100 KB，图片已内嵌，不依赖服务器）
+- 产品体验入口（2026-12-26 可用）：http://39.96.21.154:8787/
+- 页面只保留：主标题「把不可能变成可能」、一句主张、两个按钮、一个作品、一个大字简历。没有密码、演示账号、版本号或状态小字。
+- 旧 `su.*.sslip.io` 域名被 ICP 拦截；原件仍完整保留，不在此次极简版中展示。
