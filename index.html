@@ -48,12 +48,10 @@ h1 .accent{background:linear-gradient(112deg,#ff7a3d 0%,#f25a24 42%,#d94412 100%
 .btn-quiet:hover{border-color:#16181b;transform:translateY(-2px)}
 .btn-quiet:hover span{transform:translate(2px,-2px)}
 .art{position:relative;display:flex;justify-content:center;align-items:center;min-height:490px}
-.orb{position:relative;width:clamp(290px,31vw,456px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 27%,#ffd0ac 0%,#ffae78 9%,#ff8a50 25%,#ff6e36 44%,#f15220 66%,#db3c0c 100%);box-shadow:0 50px 90px -34px rgba(229,75,26,.58),inset -24px -30px 62px rgba(165,47,10,.18);animation:drift 7s ease-in-out infinite}
-.orb:before{content:"";position:absolute;left:16%;top:11%;width:38%;height:22%;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(20px);transform:rotate(-28deg);pointer-events:none}
-.orb:after{content:"";position:absolute;right:10%;bottom:9%;width:34%;height:34%;border-radius:50%;border:1px solid rgba(255,255,255,.18);pointer-events:none}
-.art:before,.art:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.art:before{width:clamp(360px,38vw,560px);aspect-ratio:1;border:1px solid rgba(17,20,24,.075)}
-.art:after{width:clamp(440px,46vw,680px);aspect-ratio:1;border:1px solid rgba(17,20,24,.045)}
+/* 真实的手机经营页面，直接装在简洁的手机框里，不加装饰圆和浮动小字 */
+.phone{position:relative;width:308px;border-radius:48px;padding:10px;background:linear-gradient(152deg,#2a2d33 0%,#111316 58%,#090a0c 100%);box-shadow:0 54px 90px -40px rgba(16,24,40,.55),0 34px 55px -42px rgba(240,82,27,.46),inset 0 0 0 1px rgba(255,255,255,.10);animation:drift 7s ease-in-out infinite}
+.phone:before{content:"";position:absolute;z-index:2;left:50%;top:20px;width:76px;height:20px;border-radius:999px;background:#090b0d;transform:translateX(-50%);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.phone img{display:block;width:100%;height:auto;border-radius:38px;background:#fff}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero-copy>*{animation:rise .75s cubic-bezier(.2,.75,.25,1) both}
@@ -98,8 +96,7 @@ footer{border-top:1px solid #eef0f2;padding:28px 0 32px}
   .site-header{height:82px}
   .hero-inner{grid-template-columns:1fr;min-height:auto;padding:38px 0 62px;gap:32px}
   .art{min-height:0;order:2}
-  .orb{width:clamp(220px,44vw,310px)}
-  .art:before{width:clamp(280px,54vw,370px)}.art:after{width:clamp(340px,64vw,440px)}
+  .phone{width:280px}
   h1{font-size:clamp(60px,14vw,98px);margin:20px 0 24px}
   .lead{margin-bottom:30px}
   .work{padding:88px 0 96px}.resume{padding:88px 0 96px}
@@ -116,7 +113,7 @@ footer{border-top:1px solid #eef0f2;padding:28px 0 32px}
   h1{font-size:clamp(56px,16.4vw,76px);letter-spacing:-.06em;margin:20px 0 22px}
   .lead{max-width:330px;font-size:19px;line-height:1.72;margin-bottom:30px}.mobile-break{display:block}
   .actions{gap:10px}.btn{height:54px;padding:0 25px;font-size:16px}
-  .orb{width:240px}.art:before{width:288px}.art:after{width:342px}
+  .phone{width:232px;border-radius:41px;padding:9px}.phone:before{top:17px;width:64px;height:18px}.phone img{border-radius:32px}
   .work{padding:76px 0 84px}
   .kicker{font-size:16px;margin-bottom:13px}h2{font-size:44px}
   .section-lead{font-size:19px}
@@ -129,7 +126,7 @@ footer{border-top:1px solid #eef0f2;padding:28px 0 32px}
   .strengths{font-size:18px;gap:12px 14px;margin-top:30px}
   footer{padding:26px 0 30px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy>*,.art,.orb{animation:none}.js [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy>*,.art,.phone{animation:none}.js [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -146,7 +143,7 @@ footer{border-top:1px solid #eef0f2;padding:28px 0 32px}
         <p class="lead">把档口老板的生意难题，<br class="mobile-break">做成真正好用的 AI 产品。</p>
         <div class="actions"><a class="btn btn-primary" href="#work">看作品<span aria-hidden="true">↓</span></a><a class="btn btn-quiet" href="#resume">看简历<span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="art" aria-hidden="true"><div class="orb"></div></div>
+      <div class="art"><div class="phone"><img src="assets/p/home-m.jpg" width="480" height="1039" alt="批发生意助手手机端经营首页：今日数据、快捷入口与待办"></div></div>
     </div>
   </section>
   <section class="work" id="work" aria-labelledby="work-title">
