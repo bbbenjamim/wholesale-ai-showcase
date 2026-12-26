@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>批发生意助手 · 把生意，做简单。（交互式作品集 V11.24 · 创意导演 Agent + 总编审稿）</title>
-<meta name="description" content="给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：账算得清，视频拍得出，客户到店记得住。手机/电脑同步 · 创意导演 Agent · 交互式作品集。">
-<meta name="theme-color" content="#FF6A3D">
+<title>批发生意助手 · 把生意，做简单。｜苏开奕作品集与简历 · 纯白网站版</title>
+<meta name="description" content="苏开奕的批发经营 Agent 作品集与交互简历：把账算清、把货拍成视频、把询价接到店里。纯白网站版，手机与电脑同步，可点开实机画面、成片与收款试算。">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF6A3D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='36' font-weight='900' fill='white' font-family='sans-serif'%3E%E6%89%B9%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#FAF7F2;--bg2:#F3EEE6;--panel:#FFFFFF;--panel2:#FFFDF9;--ink:#16130F;--ink2:#4A4238;--muted:#857B6E;--line:rgba(22,19,15,.09);--line2:rgba(22,19,15,.16);--brand:#FF6A3D;--brand2:#F25422;--brand-soft:rgba(255,106,61,.11);--green:#1F7A5A;--green-soft:rgba(31,122,90,.10);--blue:#2F7CFF;--blue-soft:rgba(47,124,255,.10);--shadow:0 22px 60px -34px rgba(40,26,12,.38);--shadow-sm:0 10px 30px -22px rgba(40,26,12,.32);--r:22px;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
@@ -467,13 +467,89 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
  .day-ctrl .dots{display:none}
  .day-ctrl .btn{margin-left:auto}
 }
+/* ===== V11.24 纯白网站版 · White Edition =====
+   只作用于浅色主题；原有深色外观仍可手动切换。
+   设计目标：白底、冷灰层级、暖橙品牌色；除真实截图/视频外，不再出现整块深色背景。 */
+html[data-theme="light"]{
+  --bg:#FFFFFF;--bg2:#F5F7FA;--panel:#FFFFFF;--panel2:#F8FAFC;
+  --ink:#101828;--ink2:#475467;--muted:#667085;
+  --line:rgba(16,24,40,.08);--line2:rgba(16,24,40,.14);
+  --brand:#C7491D;--brand2:#AD360D;--brand-soft:rgba(235,85,32,.085);
+  --green:#087A5B;--green-soft:rgba(8,122,91,.085);
+  --blue:#1F6FEB;--blue-soft:rgba(31,111,235,.08);
+  --shadow:0 24px 60px -36px rgba(16,24,40,.22);
+  --shadow-sm:0 10px 28px -22px rgba(16,24,40,.18);
+}
+html[data-theme="light"] body{background:#FFFFFF}
+html[data-theme="light"] .bg-deco:before{width:860px;height:860px;right:-300px;top:-430px;background:radial-gradient(circle,rgba(241,100,49,.12),rgba(241,100,49,.035) 46%,transparent 69%);filter:blur(10px)}
+html[data-theme="light"] .bg-deco:after{width:700px;height:700px;left:-330px;top:630px;background:radial-gradient(circle,rgba(31,111,235,.07),rgba(31,111,235,.02) 48%,transparent 70%)}
+html[data-theme="light"] .nav.scrolled{box-shadow:0 8px 24px -24px rgba(16,24,40,.26)}
+html[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#D95120,#BF3F13);box-shadow:0 16px 30px -16px rgba(191,63,19,.55)}
+html[data-theme="light"] .btn-ink{color:#FFFFFF}
+html[data-theme="light"] .hero h1 em{background:linear-gradient(115deg,#F2642E 0%,#D44618 54%,#B93B11 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .hero-stage:before{width:390px;height:390px;background:radial-gradient(circle,rgba(242,101,52,.12),rgba(242,101,52,.035) 43%,transparent 69%)}
+html[data-theme="light"] .hero-phone{box-shadow:0 44px 80px -38px rgba(16,24,40,.58),0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme="light"] .hstat{background:linear-gradient(180deg,#FFFFFF,#FAFBFD)}
+html[data-theme="light"] .day-stage,html[data-theme="light"] .gal-stage,html[data-theme="light"] .cust-stage{background:linear-gradient(180deg,#F7F9FC 0%,#FFFFFF 88%);border-color:rgba(16,24,40,.07)}
+html[data-theme="light"] .gal-tab.on,html[data-theme="light"] .cust-tabs button.on{color:#FFFFFF}
+html[data-theme="light"] .calc-bar i{background:linear-gradient(90deg,#E15A27,#C7491D)}
+html[data-theme="light"] .toast{background:#101828}
+/* 电脑版介绍：深色横幅改成冷白悬浮卡片 */
+html[data-theme="light"] .desk-banner{background:radial-gradient(460px 280px at 100% 0%,rgba(242,100,50,.11),transparent 68%),linear-gradient(140deg,#F8FAFC 0%,#FFFFFF 55%,#FFF8F4 100%);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+html[data-theme="light"] .desk-banner .eyebrow{color:var(--brand);background:var(--brand-soft)}
+html[data-theme="light"] .desk-banner .eyebrow:before{background:var(--brand)}
+html[data-theme="light"] .desk-banner-copy h3{color:var(--ink)}
+html[data-theme="light"] .desk-banner-copy p{color:var(--ink2)}
+html[data-theme="light"] .desk-feats span{color:var(--ink2)}
+html[data-theme="light"] .desk-feats b{color:var(--brand);background:var(--brand-soft)}
+html[data-theme="light"] .desk-actions .btn-ghost{background:#FFFFFF;border-color:var(--line2);color:var(--ink)}
+html[data-theme="light"] .desk-actions .btn-ghost:hover{background:var(--bg2)}
+html[data-theme="light"] .mini-browser{border-color:var(--line);box-shadow:0 26px 54px -28px rgba(16,24,40,.26)}
+/* 创意导演 Agent 展示：去掉奶油底色与暖黑文字 */
+html[data-theme="light"] .agent-showcase{background:linear-gradient(145deg,#FFFFFF 0%,#FAFBFD 46%,#FFF6F0 100%);border-color:rgba(199,73,29,.15)}
+html[data-theme="light"] .agent-copy > .eyebrow{color:var(--brand)!important;background:var(--brand-soft)!important}
+html[data-theme="light"] .agent-copy h3{color:var(--ink)}
+html[data-theme="light"] .agent-copy>p{color:var(--ink2)}
+html[data-theme="light"] .agent-steps>div{background:rgba(255,255,255,.9);border-color:var(--line)}
+html[data-theme="light"] .agent-steps b{color:var(--brand);background:var(--brand-soft)}
+html[data-theme="light"] .agent-steps span{color:var(--muted)}
+html[data-theme="light"] .agent-steps strong{color:var(--ink)}
+html[data-theme="light"] .agent-tags i{color:var(--brand);background:var(--brand-soft);border-color:rgba(199,73,29,.15)}
+html[data-theme="light"] .agent-note{color:var(--ink2);background:rgba(255,255,255,.88);border-left-color:var(--brand)}
+html[data-theme="light"] .agent-phone-cap{color:var(--muted)}
+/* 结尾“今晚就能开始”：改成白色邀请卡，保留橙色温度 */
+html[data-theme="light"] .start{background:radial-gradient(420px 300px at 96% 4%,rgba(242,100,50,.12),transparent 67%),linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 54%,#FFF7F2 100%);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+html[data-theme="light"] .start:before{background:radial-gradient(circle,rgba(255,106,61,.13),transparent 67%)}
+html[data-theme="light"] .start .eyebrow{color:var(--brand);background:var(--brand-soft)}
+html[data-theme="light"] .start .eyebrow:before{background:var(--brand)}
+html[data-theme="light"] .start h2{color:var(--ink)}
+html[data-theme="light"] .start .lead{color:var(--ink2)}
+html[data-theme="light"] .pilot{background:rgba(255,255,255,.92);border-color:var(--line);box-shadow:0 8px 22px -20px rgba(16,24,40,.2)}
+html[data-theme="light"] .pilot b{color:var(--ink)}
+html[data-theme="light"] .pilot b i{background:linear-gradient(135deg,#D95120,#BF3F13)}
+html[data-theme="light"] .pilot span{color:var(--ink2)}
+html[data-theme="light"] .start-tags i{color:var(--ink2);background:var(--bg2);border-color:var(--line)}
+html[data-theme="light"] .start-side{background:#FFFFFF;border-color:var(--line);box-shadow:var(--shadow-sm);backdrop-filter:none}
+html[data-theme="light"] .start-side h3{color:var(--ink)}
+html[data-theme="light"] .start-side p{color:var(--ink2)}
+html[data-theme="light"] .qr-box{border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(16,24,40,.2)}
+html[data-theme="light"] .qr-txt{color:var(--muted)}
+html[data-theme="light"] .qr-txt b{color:var(--ink)}
+html[data-theme="light"] .start-link{background:var(--bg2);border-color:var(--line);color:var(--ink)}
+html[data-theme="light"] .start-link:hover{background:#EEF2F6}
+html[data-theme="light"] .start-link small{color:var(--muted)}
+html[data-theme="light"] .start-link .go{color:var(--brand)}
+html[data-theme="light"] .demo-cred{background:var(--brand-soft);color:var(--ink2)}
+html[data-theme="light"] .demo-cred b{color:var(--brand)}
+html[data-theme="light"] .start-side .fine{color:var(--muted)}
+
 </style>
 </head>
 <body>
 <div class="bg-deco"></div>
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="批发生意助手"><span class="logo">批</span><span><b>批发生意助手</b><small>给 50+ 老板的经营 + 内容工作台</small></span></a>
+    <a class="brand" href="#top" aria-label="批发生意助手"><span class="logo">批</span><span><b>批发生意助手</b><small>苏开奕 · 批发经营 Agent 作品集与简历</small></span></a>
     <nav class="nav-links" id="navLinks" aria-label="页面导航">
       <a href="#why">为什么用</a>
       <a href="#day">老板的一天</a>
@@ -484,8 +560,8 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <a href="#start">怎么开始</a>
     </nav>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色">◐</button>
-      <a class="btn btn-sm btn-ink" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上版 ↗</a>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换纯白 / 深色外观" title="切换纯白 / 深色外观">◐</button>
+      <a class="btn btn-sm btn-ink" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">打开线上版 ↗</a>
       <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
     </div>
   </div>
@@ -510,11 +586,11 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
         <p class="hero-lead">手机上像原生 App 一样好点；坐到电脑前，自动切到<b>专设电脑版工作台</b>——左边深色导航、顶部工具栏、双栏经营仪表盘，助手有右侧副驾，片场左边灵感右边创作指令。<b>不是把手机界面放大</b>，两端记的是同一本账、同一批视频、同一批客户。</p><p class="hero-lead" style="margin-top:-10px"><b>片场全新升级：</b>没有上架商品、没传图、资料不全都<b>不用先补</b>——直接说一句「新到的嵌缝石膏做个产品介绍」，创意导演 Agent 先想灵感、再写分镜，看完「灵感手记」不满意还能接着聊着改。</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#day">看看老板的一天 <span>↓</span></a>
-          <a class="btn btn-ink btn-lg" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a>
+          <a class="btn btn-ink btn-lg" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a>
           <button type="button" class="btn btn-ghost btn-lg" data-open="qr">扫码在微信看</button>
         </div>
         <div class="hero-trust"><span><i></i>已上线 V11.24 · 创意导演 Agent × 总编审稿</span><span><i></i>微信里直接打开，不用下载 App</span><span><i></i>手机 App 骨架 / 电脑专设工作台</span><span><i></i>86 项自动测试通过</span></div>
-        <div class="hero-live"><span>线上真机</span><code>http://wholesale.39.96.21.154.sslip.io:8787/</code><button type="button" class="mini-copy" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/">复制链接</button></div>
+        <div class="hero-live"><span>线上真机</span><code>http://39.96.21.154:8787/</code><button type="button" class="mini-copy" data-copy="http://39.96.21.154:8787/">复制链接</button></div>
       </div>
       <div class="hero-stage reveal in">
         <div class="float-card fc1"><span class="fc-ico">账</span><span><b>账，一眼看清</b><small>今天卖了 · 毛利 · 净利 · 还没收</small></span></div>
@@ -589,7 +665,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <div class="day-stage reveal">
         <div class="frame-stage">
           <div class="phone only-m"><div class="screen"><img id="dayImgM" src="assets/p/home-m.jpg" alt="老板的一天：手机界面"></div></div>
-          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>wholesale.39.96.21.154.sslip.io:8787</span></div><img id="dayImgD" src="assets/p/home-d.jpg" alt="老板的一天：电脑界面"></div>
+          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>39.96.21.154:8787</span></div><img id="dayImgD" src="assets/p/home-d.jpg" alt="老板的一天：电脑界面"></div>
         </div>
         <div class="day-caption" id="dayCaption">演示店 · 新发地老周调料批发（样例数据，非真实经营结果）</div>
       </div>
@@ -612,11 +688,11 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
       <div class="gal-stage reveal">
         <div class="frame-stage">
           <div class="phone only-m"><div class="screen"><img id="galImgM" src="assets/p/home-m.jpg" alt="实机画面：手机"></div></div>
-          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>wholesale.39.96.21.154.sslip.io:8787</span></div><img id="galImgD" src="assets/p/home-d.jpg" alt="实机画面：电脑"></div>
+          <div class="browser only-d"><div class="browser-bar"><i></i><i></i><i></i><span>39.96.21.154:8787</span></div><img id="galImgD" src="assets/p/home-d.jpg" alt="实机画面：电脑"></div>
         </div>
         <div class="gal-info">
           <div style="min-width:0;flex:1 1 280px"><h3 id="galTitle"></h3><p id="galDesc"></p><div class="gal-chips" id="galChips"></div></div>
-          <a class="btn btn-sm btn-ghost" id="galLink" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">去线上看 ↗</a>
+          <a class="btn btn-sm btn-ghost" id="galLink" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">去线上看 ↗</a>
         </div>
       </div>
     </div>
@@ -634,7 +710,7 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
           <span><b>05</b>经营助手右侧“经营副驾”：今日三数 / 快捷问法 / 最近对话</span>
           <span><b>06</b>片场左侧灵感与作品，右侧固定创作指令面板</span>
         </div>
-        <div class="desk-actions"><button type="button" class="btn btn-primary" data-set-device="d">看电脑版实机画面</button><a class="btn btn-ghost" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 · 用电脑试 ↗</a></div>
+        <div class="desk-actions"><button type="button" class="btn btn-primary" data-set-device="d">看电脑版实机画面</button><a class="btn btn-ghost" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">打开线上真机 · 用电脑试 ↗</a></div>
       </div>
       <div class="desk-banner-shots">
         <div class="mini-browser mb1"><div class="browser-bar"><i></i><i></i><i></i><span>电脑版 · 经营总览（双栏仪表盘）</span></div><img src="assets/p/home-d.jpg" alt="电脑版经营总览" loading="lazy"></div>
@@ -744,8 +820,8 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
           <li>公开版带搜索 + 二批/代理申请，适合招下游</li>
         </ul>
         <div class="note-box"><b>说清楚它是什么：</b>它是一个手机网页（H5）——商品展示 + 询价 + 电话，不是小程序、不用安装；也还不是在线商城（不能在线付款/下单/发货跟踪），成交在线下或微信里完成。</div>
-        <div class="cust-cta"><a class="btn btn-primary" href="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice" target="_blank" rel="noreferrer">打开演示店买家页 ↗</a><a class="btn btn-ghost" href="http://wholesale.39.96.21.154.sslip.io:8787/catalog/xinfadi-spice" target="_blank" rel="noreferrer">看公开版（带搜索/招代理）↗</a><button type="button" class="btn btn-soft" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice">复制买家页链接</button></div>
-        <div class="demo-link">你的店铺链接形如：<code>http://wholesale.39.96.21.154.sslip.io:8787/s/你的店铺短码</code>（在商家端「客户商品展示页」里直接复制/保存二维码发给客户）</div>
+        <div class="cust-cta"><a class="btn btn-primary" href="http://39.96.21.154:8787/s/xinfadi-spice" target="_blank" rel="noreferrer">打开演示店买家页 ↗</a><a class="btn btn-ghost" href="http://39.96.21.154:8787/catalog/xinfadi-spice" target="_blank" rel="noreferrer">看公开版（带搜索/招代理）↗</a><button type="button" class="btn btn-soft" data-copy="http://39.96.21.154:8787/s/xinfadi-spice">复制买家页链接</button></div>
+        <div class="demo-link">你的店铺链接形如：<code>http://39.96.21.154:8787/s/你的店铺短码</code>（在商家端「客户商品展示页」里直接复制/保存二维码发给客户）</div>
       </div>
     </div>
   </div>
@@ -828,8 +904,8 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
           <p>微信扫一扫，直接进线上真机；电脑请直接用浏览器打开链接（自动进入电脑版）。</p>
           <div class="qr-row"><div class="qr-box"><img src="assets/p/qr.png" alt="线上真机二维码"></div><div class="qr-txt"><b>批发生意助手 V11.24</b>电脑版已上线，打开即用<br>演示店账号见下方</div></div>
           <div class="start-links">
-            <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer"><span>线上真机<small>wholesale.39.96.21.154.sslip.io:8787</small></span><span class="go">打开 ↗</span></a>
-            <a class="start-link" href="http://wholesale.39.96.21.154.sslip.io:8787/s/xinfadi-spice" target="_blank" rel="noreferrer"><span>演示店买家页<small>客户看到的商品展示 + 询价页</small></span><span class="go">打开 ↗</span></a>
+            <a class="start-link" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer"><span>线上真机<small>39.96.21.154:8787</small></span><span class="go">打开 ↗</span></a>
+            <a class="start-link" href="http://39.96.21.154:8787/s/xinfadi-spice" target="_blank" rel="noreferrer"><span>演示店买家页<small>客户看到的商品展示 + 询价页</small></span><span class="go">打开 ↗</span></a>
             <button type="button" class="start-link" data-open="qr" style="width:100%;text-align:left"><span>再扫一次二维码<small>可保存到相册发给客户/同事</small></span><span class="go">查看 ↗</span></button>
           </div>
           <div class="demo-cred"><b>演示店体验账号：</b>demo_spice / demo1234（样例数据，只读；线上真机登录页可直接登）</div>
@@ -844,28 +920,28 @@ html[data-theme="dark"] .start{background:linear-gradient(160deg,#16181D,#1D1612
   <div class="wrap">
     <div class="foot-grid">
       <div><div class="foot-brand"><span class="logo">批</span><b>批发生意助手</b></div><div class="foot-copy">给 50+ 批发档口和社区小店的 AI 经营工作台 + 短视频片场：把账算清，把货拍成能发的视频，把客人到店记得住。</div></div>
-      <div class="foot-links"><a href="#day">老板的一天</a><a href="#app">实机画面</a><a href="#studio">片场成片</a><a href="#customer">发给客户</a><a href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a></div>
+      <div class="foot-links"><a href="#day">老板的一天</a><a href="#app">实机画面</a><a href="#studio">片场成片</a><a href="#customer">发给客户</a><a href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a></div>
     </div>
-    <div class="foot-note">V11.24 · 交互式作品集（手机 App 骨架 + 专设电脑版工作台；可点看实机画面、试算、看视频与买家页）。演示店数据与成片仅作功能展示，非真实经营结果；不承诺“保证获客/保证到店”。本页除明确的线上真机/演示店链接外，不写入任何真实数据。</div>
+    <div class="foot-note">苏开奕 · 批发经营 Agent 作品集与简历 · V11.24 纯白网站版（手机 App 骨架 + 专设电脑版工作台；可点看实机画面、试算、看视频与买家页）。演示店数据与成片仅作功能展示，非真实经营结果；不承诺“保证获客/保证到店”。本页除明确的线上真机/演示店链接外，不写入任何真实数据。</div>
   </div>
 </footer>
 <!-- modals -->
-<div class="modal-mask" id="qrModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-label="扫码打开线上版"><div class="modal-head"><b>扫码打开线上版</b><button type="button" data-close="qrModal" aria-label="关闭">×</button></div><div class="qr-big"><img src="assets/p/qr.png" alt="线上真机二维码"></div><p class="m-txt">微信扫一扫，直接打开「批发生意助手」线上真机。<br>演示店体验账号：demo_spice / demo1234</p><div class="m-links"><a class="primary" href="http://wholesale.39.96.21.154.sslip.io:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a><button type="button" data-copy="http://wholesale.39.96.21.154.sslip.io:8787/">复制线上链接</button></div></div></div>
+<div class="modal-mask" id="qrModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-label="扫码打开线上版"><div class="modal-head"><b>扫码打开线上版</b><button type="button" data-close="qrModal" aria-label="关闭">×</button></div><div class="qr-big"><img src="assets/p/qr.png" alt="线上真机二维码"></div><p class="m-txt">微信扫一扫，直接打开「批发生意助手」线上真机。<br>演示店体验账号：demo_spice / demo1234</p><div class="m-links"><a class="primary" href="http://39.96.21.154:8787/" target="_blank" rel="noreferrer">打开线上真机 ↗</a><button type="button" data-copy="http://39.96.21.154:8787/">复制线上链接</button></div></div></div>
 <div class="modal-mask" id="lightbox" aria-hidden="true"><div class="modal-box wide" role="dialog" aria-modal="true" aria-label="查看大图"><div class="modal-head"><b id="lbTitle">图片预览</b><button type="button" data-close="lightbox" aria-label="关闭">×</button></div><img id="lbImg" src="assets/p/poster.jpg" alt=""><div class="lightbox-cap" id="lbCap"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-  var LIVE='http://wholesale.39.96.21.154.sslip.io:8787/';
+  var LIVE='http://39.96.21.154:8787/';
   var state={device: (window.innerWidth>=980?'d':'m'), day:0, shot:'home', cust:'buyer-top'};
   function $(s,el){return (el||document).querySelector(s)}
   function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))}
   function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1900)}
   // theme
-  var savedTheme='';try{savedTheme=localStorage.getItem('wa_portfolio_theme')||''}catch(e){}
-  if(savedTheme==='dark'||savedTheme==='light')document.documentElement.dataset.theme=savedTheme;
+  var savedTheme='';try{localStorage.removeItem('wa_portfolio_theme');savedTheme=localStorage.getItem('wa_portfolio_theme_white_v1')||''}catch(e){}
+  document.documentElement.dataset.theme=(savedTheme==='dark'?'dark':'light');
   function syncThemeBtn(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐'}
   syncThemeBtn();
-  $('#themeBtn').addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('wa_portfolio_theme',d)}catch(e){}syncThemeBtn()});
+  $('#themeBtn').addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('wa_portfolio_theme_white_v1',d)}catch(e){}syncThemeBtn()});
   // mobile menu
   var menu=$('#mobileMenu');$('#menuBtn').addEventListener('click',function(){menu.classList.toggle('show')});$$('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('show')})});
   document.addEventListener('click',function(e){if(menu.classList.contains('show')&&!e.target.closest('.nav'))menu.classList.remove('show')});
